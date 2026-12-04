@@ -28,3 +28,5 @@ publie : photographe-team-building-lyon-souvenir-equipe
 publie : shooting-produit-e-commerce-fond-blanc-ou-mise-en-scene
 2026-12-01
 publie : photo-de-mariage-en-noir-et-blanc
+2026-12-04
+publie : photographe-inauguration-lyon-lancement-produit
