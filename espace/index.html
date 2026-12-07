@@ -214,7 +214,7 @@ function filmView(){
 function dimg(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||1600)}
 function heroBg(){return LIV.couv?'background-image:url(\''+dimg(LIV.couv,1600)+'\');background-position:'+E(LIV.couvpos||'center 35%'):'background-image:url(../photos/couple/p1020416.jpg)'}
 function wall(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
-  var poster=LIV.tel?dimg(LIV.tel,500):'';
+  var pid=LIV.tel||LIV.tab,poster=pid?dimg(pid,500):'';
   var p=(poster?'<div class="own" style="background-image:url(\''+poster+'\')"></div>':'<div></div>')+(LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onerror="this.remove()">':'');
   return '<div class="wall"><div class="frame">'+t+'</div><div class="ph">'+p+'</div><small>Approche ton téléphone, et la magie opère.</small></div>'}
 function past(){var d=daysLeft();return d!=null&&d<0}
