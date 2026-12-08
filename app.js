@@ -118,7 +118,7 @@ function label(src){var k=src.split('/').pop().replace('.mp4','');return CFG.lab
 function isPro(v){var k=v[0].split('/').pop().replace('.mp4','');return /^pro-/.test(k)||CFG.proFilms.indexOf(k)>-1}
 function fillFilms(videos){
  var g=document.getElementById('filmGrid');g.innerHTML='';
- videos=videos.filter(function(v){return !isPro(v)});
+ videos=videos.filter(function(v){var k=v[0].split('/').pop().replace('.mp4','');return !isPro(v)&&(CFG.hide||[]).indexOf(k)<0&&(!(CFG.filmsOnly||[]).length||CFG.filmsOnly.indexOf(k)>-1)});
  shuffle(videos,3).slice(0,6).forEach(function(v){
   var b=document.createElement('button');b.type='button';b.className='rv';
   b.innerHTML='<div class="poster"><img src="'+v[1]+'" alt="" loading="lazy"><span class="play"><span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0l20 12L0 24z"/></svg></span></span></div><span class="lbl">'+label(v[0])+'</span>';
