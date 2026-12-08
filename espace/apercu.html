@@ -195,7 +195,8 @@ function filmView(){
   if(film){h+='<div class="player"><iframe src="'+E(LIV.film)+'" title="Votre film de mariage" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'+
    '<p class="small fmeta">Si la lecture ne démarre pas tout de suite, patientez quelques secondes : votre film se prépare.</p>'+
    (LIV.dl?'<a class="btn" href="'+E(LIV.dl)+'" target="_blank" rel="noopener">Télécharger en qualité originale</a>':'')}
-  if(LIV.galerie){h+='<a class="btn'+(film?' alt':'')+'" style="margin-top:10px" href="'+E(LIV.galerie)+'" target="_blank" rel="noopener">Voir et télécharger vos photos</a>'}
+  h+=photoStrip();
+  if(LIV.galerie&&!nph){h+='<a class="btn'+(film?' alt':'')+'" style="margin-top:10px" href="'+E(LIV.galerie)+'" target="_blank" rel="noopener">Voir et télécharger vos photos</a>'}
   if(LIV.teaser){h+='<div class="teaser"><div><b>Votre teaser</b><p>Le format idéal pour Instagram et vos proches.</p><a href="'+E(LIV.teaser)+'" target="_blank" rel="noopener">Regarder et télécharger le teaser</a></div></div>'}
   h+='<div class="fsep"></div><section class="offer">'+(off?'<span class="badge">Offre de livraison · −15 %</span>':'')+
    '<h2>'+(film?'Gardez votre film au mur':'Vos photos, vivantes au mur')+'</h2>'+
