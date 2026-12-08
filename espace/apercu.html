@@ -257,7 +257,7 @@ function waitView(){app.innerHTML='<header class="hero fh" style="'+heroBg()+'">
 function show(view){
   if(view==='photos'&&PH().length){albumView();window.scrollTo(0,0);return}
   if(past()){if(LIV.film||LIV.galerie||PH().length)filmView();else waitView();window.scrollTo(0,0);return}
-  if(view==='film'&&(LIV.film||LIV.galerie)){filmView();window.scrollTo(0,0);return}
+  if(view==='film'&&(LIV.film||LIV.galerie||PH().length)){filmView();window.scrollTo(0,0);return}
   if(!VIEWS[view]){home();window.scrollTo(0,0);return}
   app.innerHTML=VIEWS[view]();window.scrollTo(0,0);
   var f=document.getElementById('fm');
