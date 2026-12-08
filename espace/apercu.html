@@ -213,7 +213,41 @@ function filmView(){
 }
 function dimg(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||1600)}
 function heroBg(){return LIV.couv?'background-image:url(\''+dimg(LIV.couv,1600)+'\');background-position:'+E(LIV.couvpos||'center 35%'):'background-image:url(../photos/couple/p1020416.jpg)'}
+var HANDS={v:{src:'../maquette/main-telephone-vert.png',w:896,h:1184,k:[6,-6,0,1.45],q:[172,146,421,141,278,775]},h:{src:'../maquette/main-telephone-horiz2.png',w:1184,h:896,k:[40,0,-40,2.0],q:[298,196,887,200,290,496]}},HKEY={};
+function keyHand(o,cv){if(HKEY[o]){draw(HKEY[o]);return}var H=HANDS[o],im=new Image();im.onload=function(){var w=420,h=Math.round(w*H.h/H.w),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0,w,h);try{var d=x.getImageData(0,0,w,h),p=d.data,k=H.k;for(var i=0;i<p.length;i+=4){var a=k[0]*p[i]/255+k[1]*p[i+1]/255+k[2]*p[i+2]/255+k[3];p[i+3]=a<=0?0:a>=1?255:a*255}x.putImageData(d,0,0)}catch(e){}HKEY[o]=c;draw(c)};im.src=H.src;
+  function draw(src){cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0)}}
+function placeHand(hd,o){var H=HANDS[o],q=H.q,s=hd.querySelector('.scr');hd.className='hd '+o;
+  s.style.left=(q[0]/H.w*100)+'%';s.style.top=(q[1]/H.h*100)+'%';s.style.width=((q[2]-q[0])/H.w*100)+'%';s.style.height=((q[5]-q[1])/H.h*100)+'%';
+  s.style.transform='matrix(1,'+((q[3]-q[1])/(q[2]-q[0])).toFixed(4)+','+((q[4]-q[0])/(q[5]-q[1])).toFixed(4)+',1,0,0)';
+  keyHand(o,hd.querySelector('canvas'))}
+window.lmohClip=function(img){var hd=img.closest('.hd');if(hd)placeHand(hd,img.naturalWidth>=img.naturalHeight?'h':'v')};
 function wall(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
+  var pid=LIV.tel||LIV.tab,poster=pid?'<div style="background-image:url(\''+dimg(pid,500)+'\')"></div>':'<div></div>';
+  var clip=LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onload="lmohClip(this)" onerror="this.remove()">':'';
+  return '<div class="wall"><div class="frame">'+t+'</div><div class="hd" id="hd"><canvas aria-hidden="true"></canvas><div class="scr">'+poster+clip+'</div></div><small>Approche ton téléphone, et la magie opère.</small></div>'}
+function initHand(){var hd=document.getElementById('hd');if(hd&&!/\b[hv]\b/.test(hd.className))placeHand(hd,LIV.clip?'h':'v')}
+function PH(){return Array.isArray(LIV.photos)?LIV.photos:[]}
+function prat(p){var m=p.imageMediaMetadata||{};return m.width&&m.height?m.width/m.height:1.5}
+function pdl(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download'}
+function photoStrip(){var L=PH();if(!L.length)return '';var n=Math.min(24,L.length),st=L.length/n,pick=[];for(var i=0;i<n;i++)pick.push(L[Math.floor(i*st)]);
+  var im=pick.map(function(p){return '<img src="'+dimg(p.id,500)+'" alt="" loading="lazy" style="aspect-ratio:'+prat(p).toFixed(3)+'">'}).join('');
+  return '<section class="psec"><h2>Vos photos</h2><p>'+L.length+' photos de votre mariage. Touchez la bande pour ouvrir l’album : vous pouvez les voir en grand et les télécharger une par une ou toutes ensemble.</p>'+
+  '<div class="pstrip" id="pstrip" role="link" tabindex="0" aria-label="Ouvrir l’album photo"><div class="ptrack">'+im+im+'</div></div>'+
+  '<a class="btn" style="margin-top:14px" href="#'+CODE+'/photos">Ouvrir l’album</a></section>'}
+function albumView(){var L=PH(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+  var h='<div class="alb"><div class="albh"><a class="back" href="#'+CODE+'/film" aria-label="Retour"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1918" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></a><span class="t"><b>'+names+'</b><span>'+L.length+' photos</span></span>'+
+  (LIV.dossier?'<a class="btn" href="https://drive.google.com/drive/folders/'+encodeURIComponent(LIV.dossier)+'" target="_blank" rel="noopener">Tout télécharger</a>':'')+'</div><div class="grid" id="grid">'+
+  L.map(function(p,i){var r=prat(p);return '<a href="#" data-i="'+i+'" style="flex:'+r.toFixed(3)+' 1 '+Math.round(r*95)+'px"><i style="padding-bottom:'+(100/r).toFixed(2)+'%"></i><img src="'+dimg(p.id,500)+'" alt="Photo '+(i+1)+'" loading="lazy"></a>'}).join('')+
+  '</div></div><div class="lb" id="lb" hidden><div class="lbt"><span id="lbc"></span><a id="lbd" href="#" target="_blank" rel="noopener">Télécharger</a><button class="x" id="lbx" aria-label="Fermer">×</button></div><div class="lbi"><img id="lbimg" alt=""><button class="lbn p" id="lbp" aria-label="Photo précédente">‹</button><button class="lbn n" id="lbn" aria-label="Photo suivante">›</button></div></div>';
+  app.innerHTML=h;var cur=0,lb=document.getElementById('lb'),im=document.getElementById('lbimg');
+  function open(i){cur=(i+L.length)%L.length;var p=L[cur];im.src=dimg(p.id,500);var big=new Image();big.onload=function(){if(L[cur]===p)im.src=big.src};big.src=dimg(p.id,2000);
+    document.getElementById('lbc').textContent=(cur+1)+' / '+L.length;document.getElementById('lbd').href=pdl(p.id);lb.hidden=false;document.body.style.overflow='hidden'}
+  function close(){lb.hidden=true;document.body.style.overflow=''}
+  document.getElementById('grid').onclick=function(e){var a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();open(+a.getAttribute('data-i'))};
+  document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=function(){open(cur-1)};document.getElementById('lbn').onclick=function(){open(cur+1)};
+  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)open(cur+(dx<0?1:-1));sx=null});
+  document.onkeydown=function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)}}
+function wallOld(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
   var pid=LIV.tel||LIV.tab,poster=pid?dimg(pid,500):'';
   var p=(poster?'<div class="own" style="background-image:url(\''+poster+'\')"></div>':'<div></div>')+(LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onload="var h=this.closest(\'.hd\');if(h&&this.naturalWidth>this.naturalHeight)h.classList.add(\'hz\')" onerror="this.remove()">':'');
   return '<div class="wall"><div class="frame">'+t+'</div><div class="hd"><svg class="hand bk" viewBox="0 0 150 160" aria-hidden="true"><g fill="#dcaa88" stroke="#b8846a" stroke-width="1"><path d="M34 14 C60 4 96 2 112 22 C122 36 124 60 128 84 L146 160 L46 160 C38 128 30 96 28 60 Z"/><rect x="7" y="8" width="26" height="15" rx="7.5"/><rect x="5" y="26" width="28" height="15" rx="7.5"/><rect x="7" y="44" width="26" height="15" rx="7.5"/><rect x="11" y="62" width="22" height="14" rx="7"/></g></svg><div class="ph">'+p+'</div><svg class="hand fr" viewBox="0 0 150 160" aria-hidden="true"><path d="M118 104 C104 84 92 64 84 46" fill="none" stroke="#b8846a" stroke-width="18" stroke-linecap="round"/><path d="M118 104 C104 84 92 64 84 46" fill="none" stroke="#e2b394" stroke-width="16" stroke-linecap="round"/></svg></div><small>Approche ton téléphone, et la magie opère.</small></div>'}
