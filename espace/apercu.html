@@ -256,7 +256,7 @@ function past(){var d=daysLeft();return d!=null&&d<0}
 function waitView(){app.innerHTML='<header class="hero fh" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div><div class="hero-txt"><span class="kick" style="color:#fff">'+E(first(v('nom1')))+' &amp; '+E(first(v('nom2')))+'</span><h1>Votre film arrive bientôt</h1></div></header><div class="fv"><p class="intro" style="margin:8px 0 18px">Je termine les derniers détails. Vous recevrez un SMS dès que votre film sera prêt, ici même.</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#fff')+'Une question ? Écrire à Lmoh</a></div>'}
 function show(view){
   if(view==='photos'&&PH().length){albumView();window.scrollTo(0,0);return}
-  if(past()){if(LIV.film||LIV.galerie)filmView();else waitView();window.scrollTo(0,0);return}
+  if(past()){if(LIV.film||LIV.galerie||PH().length)filmView();else waitView();window.scrollTo(0,0);return}
   if(view==='film'&&(LIV.film||LIV.galerie)){filmView();window.scrollTo(0,0);return}
   if(!VIEWS[view]){home();window.scrollTo(0,0);return}
   app.innerHTML=VIEWS[view]();window.scrollTo(0,0);
