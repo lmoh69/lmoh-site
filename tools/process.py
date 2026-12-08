@@ -108,11 +108,42 @@ for f in glob.glob('photos/*/*.jpg'):
 # Extraits d'ouverture : 20 s, 960 px, avec le son (fondu d'entree et de sortie pour une boucle douce),
 # image d'apercu = premiere image (transition sans saut)
 os.makedirs('video/clip', exist_ok=True)
+# Selection qualite (films.json > heroOnly) : extraits refaits en 1280 px, CRF 22, une seule fois (marqueur .hq)
+try:
+    HERO_HQ = set(json.load(open('films.json')).get('heroOnly', []))
+except Exception:
+    HERO_HQ = set()
+def vertical(f):
+    try:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                            '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip().split(',')
+        return int(r[1]) > int(r[0])
+    except Exception:
+        return False
 for f in glob.glob('video/*.mp4'):
+    slug = os.path.basename(f)[:-4]
     out = 'video/clip/' + os.path.basename(f)
-    if os.path.exists(out): continue
+    hq = slug in HERO_HQ
+    if os.path.exists(out) and not (hq and not os.path.exists(out[:-4] + '.hq')): continue
+    if not os.path.exists(out) and vertical(f):
+        log.append(f'Extrait ignore (video verticale) : {f}')
+        continue
     d = duration(f)
     if d < 8: continue
+    if hq:
+        st = d * 0.18; ln = min(20.0, d - st - 0.5)
+        try:
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{st:.1f}', '-i', f, '-t', f'{ln:.1f}',
+                '-vf', 'scale=1280:-2:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '22',
+                '-maxrate', '4M', '-bufsize', '8M', '-g', '48',
+                '-af', f'afade=t=in:d=0.8,afade=t=out:st={max(0.0, ln - 1.5):.1f}:d=1.5',
+                '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out], check=True)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', out, '-frames:v', '1', '-q:v', '2', out[:-4] + '.jpg'], check=True)
+            open(out[:-4] + '.hq', 'w').write('1280 crf22\n')
+            log.append(f'Extrait haute qualite : {out}')
+        except Exception as e:
+            log.append(f'ERR extrait HQ {f} {e}')
+        continue
     st = d * 0.18; ln = min(20.0, d - st - 0.5)
     try:
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{st:.1f}', '-i', f, '-t', f'{ln:.1f}',
