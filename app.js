@@ -153,7 +153,7 @@ function applyMedia(m){
  var covers={'/mariage':P.mariage,'/couple':P.couple,'/noir-et-blanc':P.nb,'/portrait':P.portrait};
  document.querySelectorAll('.cats a').forEach(function(a,k){var pool=(covers[a.getAttribute('href').slice(1)]||[]).filter(function(it){return it[2]>=it[1]*1.2||k===0});if(pool.length){var pick=shuffle(pool,21+k)[0],im=a.querySelector('img');im.dataset.full=pick[0];im.src=T(pick[0])}});
  var vids=m.videos||[];fillFilms(vids);
- var heroes=(m.hero&&m.hero.length?m.hero:vids).filter(function(v){return !isPro(v)&&CFG.heroExclude.indexOf(v[0].split('/').pop().replace('.mp4',''))<0});
+ var heroes=(m.hero&&m.hero.length?m.hero:vids).filter(function(v){var k=v[0].split('/').pop().replace('.mp4','');return !isPro(v)&&CFG.heroExclude.indexOf(k)<0&&(!(CFG.heroOnly||[]).length||CFG.heroOnly.indexOf(k)>-1)});
  if(heroes.length){var h=heroes[SEED%heroes.length];heroTheme(P);heroVideo(h[0],h[1])}
  if(current)watch(document.querySelector('.page.show'));
 }
