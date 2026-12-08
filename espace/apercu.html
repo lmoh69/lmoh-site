@@ -114,6 +114,12 @@ var HOOK_LIV='https://hook.eu1.make.com/9flwb01bnmb7co5w99d47vppaih5xnsl';
 var TV=[['60 × 40 cm','Pour un bureau, une chambre',99],['75 × 50 cm','Le plus choisi, au-dessus d’un buffet',149],['90 × 60 cm','Pour un salon, au-dessus d’un canapé',229]];
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function v(k){return D&&D[k]?String(D[k]):''}
+function BB(){return v('type')==='bebe'}
+var MUS='../maquette/musique/first-light-particles.mp3';
+function initMusic(){if(document.getElementById('mus'))return;var a=new Audio(MUS);a.loop=true;a.volume=.45;a.preload='auto';var b=document.createElement('button');b.id='mus';b.className='mus';b.setAttribute('aria-label','Couper la musique');b.innerHTML='&#9835;';document.body.appendChild(b);a.onerror=function(){b.remove()};var on=false,muted=false;
+  function start(){if(on||muted)return;a.play().then(function(){on=true;b.classList.add('on')}).catch(function(){})}
+  ['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){window.addEventListener(ev,start,{passive:true})});
+  b.onclick=function(e){e.stopPropagation();if(on){a.pause();on=false;muted=true;b.classList.remove('on');b.setAttribute('aria-label','Mettre la musique')}else{muted=false;start();b.setAttribute('aria-label','Couper la musique')}};start()}
 function insta(x){x=String(x||'').trim();if(!x)return '';x=x.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,'').replace(/[\/?#].*/,'').replace(/^@+/,'').replace(/\s+/g,'');return x?'@'+x:''}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},3200)}
 function post(p){return fetch(HOOK,{method:'POST',body:new URLSearchParams(p)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})}
