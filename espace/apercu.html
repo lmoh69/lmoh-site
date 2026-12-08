@@ -248,6 +248,36 @@ function albumView(){var L=PH(),names=E(first(v('nom1')))+' &amp; '+E(first(v('n
   document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=function(){open(cur-1)};document.getElementById('lbn').onclick=function(){open(cur+1)};
   var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)open(cur+(dx<0?1:-1));sx=null});
   document.onkeydown=function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)}}
+function shareUrl(){return location.origin+'/espace/#'+CODE+'/film'}
+function qrDraw(cv,url,px){if(typeof qrcode!=='function')return false;var q=qrcode(0,'M');q.addData(url);q.make();var n=q.getModuleCount(),m=4,s=Math.floor(px/(n+2*m));cv.width=cv.height=s*(n+2*m);var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#1a1918';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+m)*s,(r+m)*s,s,s);return true}
+function loadQR(cb){if(typeof qrcode==='function')return cb();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=cb;document.head.appendChild(sc)}
+function shareBlock(){var nph=PH().length,f=!!LIV.film,what=f&&nph?'votre film et vos photos':f?'votre film':'vos photos';
+  return '<section class="share"><h2>Partagez-le avec vos proches</h2><p>Gardez ce QR code et envoyez-le à votre famille et à vos amis : en le scannant, ils retrouvent '+what+'.</p>'+
+  '<div class="qrbox"><canvas id="qr" aria-label="QR code de votre espace"></canvas></div>'+
+  '<button class="btn" id="flyerBtn" style="width:100%;margin-top:16px">Télécharger le flyer à partager</button>'+
+  '<button class="link" id="copyBtn">Copier le lien</button></section>'}
+function makeFlyer(done){var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),nph=PH().length,f=!!LIV.film;
+  var n1=first(v('nom1')),n2=first(v('nom2'));
+  function finish(img){x.fillStyle='#1a1918';x.fillRect(0,0,W,H);
+    var ph=780;if(img){var r=Math.max(W/img.width,ph/img.height),iw=img.width*r,ih=img.height*r,pos=String(LIV.couvpos||'50% 35%').split(' '),px=parseFloat(pos[0])/100||.5,py=parseFloat(pos[1])/100||.35;x.drawImage(img,(W-iw)*px,(ph-ih)*py,iw,ih)}
+    var g=x.createLinearGradient(0,ph-260,0,ph);g.addColorStop(0,'rgba(26,25,24,0)');g.addColorStop(1,'rgba(26,25,24,.85)');x.fillStyle=g;x.fillRect(0,0,W,ph);
+    x.fillStyle='#f5f1ea';x.fillRect(0,ph,W,H-ph);
+    x.textAlign='center';x.fillStyle='#fff';x.font='400 84px "Bodoni Moda", Georgia, serif';x.fillText(n1+' & '+n2,W/2,ph-90);
+    x.font='400 30px Jost, Arial, sans-serif';x.fillText(dateFr().toUpperCase().split('').join(String.fromCharCode(8202)),W/2,ph-36);
+    x.fillStyle='#1a1918';x.textAlign='left';x.font='italic 400 46px "Bodoni Moda", Georgia, serif';
+    var q=document.createElement('canvas');qrDraw(q,shareUrl(),400);var qs=400,qx=W-90-qs,qy=ph+(H-ph-qs)/2;x.fillStyle='#fff';x.fillRect(qx-14,qy-14,qs+28,qs+28);x.drawImage(q,qx,qy,qs,qs);
+    x.fillStyle='#1a1918';var tx=90,ty=ph+130;(f&&nph?['Notre film','et nos photos','de mariage']:f?['Notre film','de mariage']:['Nos photos','de mariage']).forEach(function(l){x.fillText(l,tx,ty);ty+=58});
+    x.font='400 30px Jost, Arial, sans-serif';x.fillStyle='#6b665f';ty+=30;x.fillText('Scannez le QR code',tx,ty);x.fillText('avec votre téléphone',tx,ty+42);
+    x.font='600 22px Jost, Arial, sans-serif';x.fillStyle='#1a1918';x.fillText('LMOH PHOTOGRAPHY',tx,H-70);
+    cv.toBlob(function(b){done(b)},'image/jpeg',.92)}
+  function go(){if(!LIV.couv)return finish(null);var im=new Image();im.crossOrigin='anonymous';im.onload=function(){try{var t=document.createElement('canvas');t.width=t.height=2;t.getContext('2d').drawImage(im,0,0,2,2);t.getContext('2d').getImageData(0,0,1,1);finish(im)}catch(e){finish(null)}};im.onerror=function(){finish(null)};im.src='https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.couv)+'=w1400'}
+  var fl=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('84px "Bodoni Moda"'),document.fonts.load('italic 46px "Bodoni Moda"'),document.fonts.load('30px Jost')]):Promise.resolve();fl.then(go,go)}
+function initShare(){var cv=document.getElementById('qr');if(!cv)return;loadQR(function(){qrDraw(cv,shareUrl(),400)});
+  document.getElementById('copyBtn').onclick=function(){var u=shareUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Lien copié.')},function(){prompt('Copiez ce lien :',u)})};
+  var b=document.getElementById('flyerBtn');b.onclick=function(){b.disabled=true;b.textContent='Préparation…';loadQR(function(){makeFlyer(function(blob){b.disabled=false;b.textContent='Télécharger le flyer à partager';if(!blob){toast('Le flyer n’a pas pu être créé.');return}
+    var name='flyer-'+(first(v('nom1'))+'-'+first(v('nom2'))).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g,'')+'.jpg',file;try{file=new File([blob],name,{type:'image/jpeg'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Notre mariage'}).catch(function(){})}
+    else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}})})}}
 function wallOld(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
   var pid=LIV.tel||LIV.tab,poster=pid?dimg(pid,500):'';
   var p=(poster?'<div class="own" style="background-image:url(\''+poster+'\')"></div>':'<div></div>')+(LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onload="var h=this.closest(\'.hd\');if(h&&this.naturalWidth>this.naturalHeight)h.classList.add(\'hz\')" onerror="this.remove()">':'');
