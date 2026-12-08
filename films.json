@@ -32,6 +32,25 @@
     "teaser-black"
   ],
   "hide": ["pro-seminaire"],
+  "heroOnly": [
+    "film-antibes",
+    "film-court",
+    "film-cs",
+    "film-ja",
+    "film-lac",
+    "film-noir-blanc",
+    "film-web",
+    "film-y",
+    "kindra-teaser-1",
+    "nadege-jordy-26-aout-2023-highlights",
+    "natacha-reel",
+    "teaser-1mn",
+    "teaser-4",
+    "teaser-anissa-thibaut",
+    "teaser-camille",
+    "teaser-reseau",
+    "teaser"
+  ],
   "heroExclude": [
     "film-lady",
     "film-filtre-nb",
