@@ -98,6 +98,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
 .sizes{margin:16px 0 0;display:flex;flex-direction:column;gap:8px}.sz{margin:0!important;text-transform:none!important;letter-spacing:0!important;font-size:15px;color:var(--ink);font-weight:400;display:flex;align-items:center;border:1px solid var(--line);padding:12px 14px;gap:12px;cursor:pointer}.sz:has(input:checked){border-color:var(--ink)}.sz input{accent-color:#1a1918}
 .sz .d{flex:1;display:flex;flex-direction:column}.sz .d b{font-weight:500}.sz .d span{font-size:12.5px;color:var(--muted);text-transform:none;letter-spacing:0}.sz s{color:var(--muted);font-size:13px}.sz strong{font-family:var(--serif);font-weight:400;font-size:22px}
 .count{margin:14px 0 0;background:#fbf6ee;border-left:3px solid #b8925a;padding:10px 12px;font-size:14px}
+.mus{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid rgba(26,25,24,.18);background:rgba(255,255,255,.92);color:#1a1918;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:.55}.mus.on{opacity:1;animation:muspulse 2.4s ease-in-out infinite}@keyframes muspulse{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.mus.on{animation:none}}
 </style>
 </head>
 <body>
