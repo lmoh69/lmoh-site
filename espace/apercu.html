@@ -142,7 +142,7 @@ function home(){
   var s=status(),dl=daysLeft(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
   var conf=v('verifie');try{if(localStorage.getItem('lmoh_conf_'+CODE))conf='oui'}catch(e){}
   var h='<header class="hero" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div>'+
-  '<div class="hero-txt"><span class="kick">Votre espace mariés</span><h1>'+names+'</h1><span class="sub">'+E(dateFr())+(v('reception')?' · '+E(v('reception')):'')+'</span></div></header>'+
+  '<div class="hero-txt"><span class="kick">'+(BB()?'Votre espace':'Votre espace mariés')+'</span><h1>'+names+'</h1><span class="sub">'+E(dateFr())+(v('reception')?' · '+E(v('reception')):'')+'</span></div></header>'+
   '<div class="cards">'+(dl!=null&&dl>=0?'<div class="card"><span class="big">'+(dl===0?'Jour J':'J–'+dl)+'</span><span class="small">'+(dl===0?'C’est aujourd’hui':'avant le grand jour')+'</span></div>':'')+
   '<div class="card" style="flex:1.4"><span class="small">Votre fiche est complète à</span><span class="bar"><i><b style="width:'+s.pct+'%"></b></i><strong>'+s.pct+'&nbsp;%</strong></span></div></div>';
   if(dl!=null&&dl>0&&dl<=75&&!conf){h+='<section class="alert"><h2>J–'+dl+' : tout est à jour ?</h2><p>Vérifiez le déroulé et vos prestataires. Lmoh se coordonne avec eux avant le jour J.</p><div class="row2b"><button class="btn sm" id="okBtn">Tout est à jour</button><a class="btn sm alt" href="#'+CODE+'/presta">Je modifie</a></div></section>'}
