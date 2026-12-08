@@ -273,7 +273,7 @@ function makeFlyer(done){var W=1080,H=1350,cv=document.createElement('canvas');c
     x.font='400 30px Jost, Arial, sans-serif';x.fillText(dateFr().toUpperCase().split('').join(String.fromCharCode(8202)),W/2,ph-36);
     x.fillStyle='#1a1918';x.textAlign='left';x.font='italic 400 46px "Bodoni Moda", Georgia, serif';
     var q=document.createElement('canvas');qrDraw(q,shareUrl(),400);var qs=400,qx=W-90-qs,qy=ph+(H-ph-qs)/2;x.fillStyle='#fff';x.fillRect(qx-14,qy-14,qs+28,qs+28);x.drawImage(q,qx,qy,qs,qs);
-    x.fillStyle='#1a1918';var tx=90,ty=ph+130;(f&&nph?['Notre film','et nos photos','de mariage']:f?['Notre film','de mariage']:['Nos photos','de mariage']).forEach(function(l){x.fillText(l,tx,ty);ty+=58});
+    x.fillStyle='#1a1918';var tx=90,ty=ph+130;(f&&nph?['Notre film','et nos photos','de mariage']:f?['Notre film','de mariage']:(BB()?['Les photos','de notre bébé']:['Nos photos','de mariage'])).forEach(function(l){x.fillText(l,tx,ty);ty+=58});
     x.font='400 30px Jost, Arial, sans-serif';x.fillStyle='#6b665f';ty+=30;x.fillText('Scannez le QR code',tx,ty);x.fillText('avec votre téléphone',tx,ty+42);
     x.font='600 22px Jost, Arial, sans-serif';x.fillStyle='#1a1918';x.fillText('LMOH PHOTOGRAPHY',tx,H-70);
     cv.toBlob(function(b){done(b)},'image/jpeg',.92)}
