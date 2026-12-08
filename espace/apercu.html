@@ -138,11 +138,14 @@ function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return 
 function v(k){return D&&D[k]?String(D[k]):''}
 function BB(){return v('type')==='bebe'}
 var MUS='../maquette/musique/musique-emotion-bebe.mp3';
-function initMusic(){if(document.getElementById('mus'))return;var a=new Audio(MUS);a.loop=true;a.volume=.45;a.preload='auto';var b=document.createElement('button');b.id='mus';b.className='mus';b.setAttribute('aria-label','Couper la musique');b.innerHTML='<span>&#9835;</span><em>Mettre la musique</em>';document.body.appendChild(b);a.onerror=function(){b.remove()};var on=false,muted=false;
-  function start(){if(on||muted)return;var p=a.play();if(p&&p.then)p.then(function(){on=true;b.classList.add('on')}).catch(function(){});else{on=true;b.classList.add('on')}}
-  ['pointerdown','touchstart','touchend','click','keydown'].forEach(function(ev){window.addEventListener(ev,start,{passive:true,capture:true})});
-  window.lmohMusic=function(force){if(force)muted=false;start()};
-  b.onclick=function(e){e.stopPropagation();if(on){a.pause();on=false;muted=true;b.classList.remove('on');b.setAttribute('aria-label','Mettre la musique')}else{muted=false;start();b.setAttribute('aria-label','Couper la musique')}};start()}
+function initMusic(){if(document.getElementById('mus'))return;var a=new Audio(MUS);a.loop=true;a.volume=.45;a.preload='auto';var b=document.createElement('button');b.id='mus';b.className='mus on';document.body.appendChild(b);a.onerror=function(){b.remove()};var on=false,muted=false;
+  function lab(){var t=muted?'Remettre la musique':'Couper la musique';b.innerHTML='<span>'+(muted?'&#9835;':'&#10073;&#10073;')+'</span><em>'+t+'</em>';b.setAttribute('aria-label',t);b.classList.toggle('on',!muted)}
+  function start(){if(on||muted)return;var p=a.play();if(p&&p.then)p.then(function(){on=true}).catch(function(){});else on=true}
+  a.addEventListener('playing',function(){on=true});
+  function g(e){if(e&&e.target&&e.target.closest&&e.target.closest('#mus'))return;start()}
+  ['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'].forEach(function(ev){window.addEventListener(ev,g,{passive:true,capture:true})});
+  window.lmohMusic=function(force){if(force&&muted){muted=false;lab()}start()};
+  b.onclick=function(e){e.stopPropagation();if(!muted){muted=true;a.pause();on=false}else{muted=false;start()}lab()};lab();start()}
 function insta(x){x=String(x||'').trim();if(!x)return '';x=x.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,'').replace(/[\/?#].*/,'').replace(/^@+/,'').replace(/\s+/g,'');return x?'@'+x:''}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},3200)}
 function post(p){return fetch(HOOK,{method:'POST',body:new URLSearchParams(p)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})}
