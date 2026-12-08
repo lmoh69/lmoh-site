@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace mariés | LMOH Photography</title>
+<meta name="theme-color" content="#1a1918">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LMOH Mariés">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1918;--muted:#6b665f;--line:#e8e4de;--soft:#f5f3f0;--ok:#2f6b3a;--todo:#9a5b12;--link:#1f4f8a;--serif:"Bodoni Moda",Georgia,serif;--sans:Jost,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.5;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.hero{position:relative;height:300px;background:#222 center/cover no-repeat;color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(20,19,18,.42)}
+.hero>*{position:relative;z-index:1}
+.logo{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.logo b{display:block;width:22px;height:25px;font-size:0;color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 32 36'%3E%3Cpath fill='none' stroke='white' stroke-width='1.8' d='M0.8 0V34M4.4 0V34M0 33.2H21.5M4.4 0.8H19A9.35 9.35 0 0 1 19 19.5H4.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.logo span{font-size:9px;letter-spacing:.32em}
+.logo span strong{font-weight:600}
+.hero-txt{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-direction:column;gap:6px}
+.kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
+.hero-txt .sub{font-size:14px}
+.cards{display:flex;gap:12px;padding:22px 24px 0}
+.card{flex:1;background:var(--soft);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.big{font-family:var(--serif);font-size:28px;line-height:1.1}
+.small{font-size:12.5px;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:10px}
+.bar i{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;display:block}
+.bar i b{display:block;height:100%;background:var(--ink)}
+.bar strong{font-weight:500}
+.alert{margin:18px 24px 0;border:1px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px}
+.alert h2{margin:0;font-family:var(--serif);font-weight:400;font-size:22px}
+.alert p{margin:0;font-size:14px;color:var(--muted)}
+.row2b{display:flex;gap:10px;flex-wrap:wrap}
+nav.menu{padding:10px 24px 0;display:flex;flex-direction:column}
+nav.menu a{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:56px}
+nav.menu a span.t{flex:1;display:flex;flex-direction:column;gap:2px}
+nav.menu a span.n{font-size:16px}
+.st{font-size:13px;color:var(--muted)}.st.ok{color:var(--ok)}.st.todo{color:var(--todo)}
+.install{margin:20px 24px 0;background:var(--soft);padding:16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.install strong{font-weight:500}
+.install ol{margin:0;padding-left:20px;color:var(--muted)}
+.foot{margin-top:auto;padding:24px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;background:var(--ink);color:#fff;border:1px solid var(--ink);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn.sm{min-height:44px;font-size:11px;letter-spacing:.12em;flex:1}
+.btn[disabled]{opacity:.5}
+.link{background:none;border:0;padding:0;text-decoration:underline;font-size:13px;color:var(--muted);cursor:pointer;align-self:flex-start}
+.top{display:flex;align-items:center;gap:6px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 4px}
+.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.top .kick{color:var(--muted)}
+.view{padding:0 24px 32px}
+.view h1{font-size:32px;margin-top:4px}
+.intro{margin:8px 0 0;font-size:14px;color:var(--muted)}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],textarea,select{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 0;font-size:16px;border-radius:0}
+textarea{border:1px solid var(--line);padding:10px 12px;line-height:1.5;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line);font-size:14px;cursor:pointer}
+.chip input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--link);outline-offset:2px}
+.pr{padding:16px 0 10px;border-bottom:1px solid var(--line)}
+.pr h3{margin:0;font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pr .g{display:grid;grid-template-columns:1fr;gap:0}
+.pr input{font-size:15px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;text-transform:none;letter-spacing:0;color:var(--ink);margin:18px 0 0}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink);flex:none}
+.save{position:sticky;bottom:0;background:#fff;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));margin-top:24px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;font-size:14px;opacity:0;transition:.3s;z-index:10;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.center{padding:80px 28px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.center h1{font-size:30px}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+@media (min-width:520px){.pr .g{grid-template-columns:1.3fr 1fr 1fr;gap:0 14px}}
+.fh{height:340px}.fv{padding:14px 24px 36px;display:flex;flex-direction:column}.fback{font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:12px}
+.player{position:relative;aspect-ratio:16/9;background:#000}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.fmeta{margin:8px 0 12px}
+.teaser{margin:18px 0 0;padding:14px;background:var(--soft);font-size:14px}.teaser b{font-weight:500}.teaser p{margin:2px 0 6px;color:var(--muted);font-size:13px}
+.fsep{border-top:1px solid var(--line);margin:28px 0 0}.offer{padding-top:22px}.badge{display:inline-block;background:var(--ink);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px}
+.offer h2{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.15;margin:12px 0 6px}.offer p{margin:0;color:var(--muted);font-size:15px}
+.wall{margin:18px -24px 0;background:#2a3140;padding:32px 0 30px;display:flex;justify-content:center;position:relative}.frame{width:70%;aspect-ratio:3/2;background:#111;padding:7px;box-shadow:0 18px 30px rgba(0,0,0,.45)}.frame div{width:100%;height:100%;background:url(../photos/mariage2/n01.jpg) center/cover}.frame div.own{background-size:cover;background-position:center}
+.wall{overflow:hidden}.hd{position:absolute;right:11%;bottom:22px;width:66px;height:118px;z-index:2;opacity:0;animation:hdv 10s ease-in-out infinite}.hd.hz{animation-name:hdh}.ph{position:absolute;inset:0;border-radius:13px;background:#111;border:3px solid #333;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.55);z-index:1;animation:none;transform:none}.ph div{position:absolute;inset:0;background:url(../photos/mariage2/n26.jpg) center/cover}.ph div.own{background-size:cover;background-position:center}.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:none;opacity:0;animation:phvid2 10s ease-in-out infinite}.hd.hz .ph img{left:50%;top:50%;width:112px;height:60px;transform:translate(-50%,-50%) rotate(90deg)}.hand{position:absolute;left:-20px;top:40px;width:150px;height:160px;pointer-events:none}.hand.bk{z-index:0}.hand.fr{z-index:2}@keyframes hdv{0%{transform:translate(90px,170px) rotate(18deg);opacity:0}8%{opacity:1}24%{transform:translate(0,0) rotate(-6deg)}28%{transform:translate(-6px,-6px) rotate(-6deg) scale(.96)}32%,80%{transform:translate(0,0) rotate(-6deg);opacity:1}94%,100%{transform:translate(90px,170px) rotate(18deg);opacity:0}}@keyframes hdh{0%{transform:translate(100px,160px) rotate(-55deg);opacity:0}8%{opacity:1}24%{transform:translate(-8px,-14px) rotate(-84deg)}28%{transform:translate(-14px,-20px) rotate(-84deg) scale(.96)}32%,80%{transform:translate(-8px,-14px) rotate(-84deg);opacity:1}94%,100%{transform:translate(100px,160px) rotate(-55deg);opacity:0}}@keyframes phvid2{0%,30%{opacity:0}35%,80%{opacity:1}86%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.hd,.ph img{animation:none}.hd{opacity:1;transform:rotate(-6deg)}.hd.hz{transform:translate(-8px,-14px) rotate(-84deg)}.ph img{opacity:1}}.hd{position:absolute;right:-6%;bottom:-34px;width:64%;height:auto;z-index:2;opacity:0;animation:hdin 18s ease-in-out infinite;transform-origin:70% 100%}.hd.v{width:40%;right:-2%;bottom:-70px}.hd canvas{display:block;width:100%;height:auto}.scr{position:absolute;overflow:hidden;transform-origin:0 0;background:#000;border-radius:6%/9%}.hd.v .scr{border-radius:12%/6%}.scr div,.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}.scr img{opacity:0;animation:phvid3 18s ease-in-out infinite}@keyframes hdin{0%{transform:translate(45%,60%) rotate(10deg);opacity:0}5%{opacity:1}14%{transform:translate(0,0) rotate(0)}17%{transform:translate(-2%,-2%) scale(.97)}20%,86%{transform:translate(0,0) rotate(0) scale(1);opacity:1}96%,100%{transform:translate(45%,60%) rotate(10deg);opacity:0}}@keyframes phvid3{0%,18%{opacity:0}22%,83%{opacity:1}87%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.hd,.scr img{animation:none}.hd,.scr img{opacity:1}}.psec{padding-top:26px}.psec h2{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.15;margin:0 0 4px}.psec p{margin:0;color:var(--muted);font-size:15px}.pstrip{margin:16px -24px 0;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.ptrack{display:flex;gap:8px;width:max-content;animation:pdefil 90s linear infinite}.pstrip:hover .ptrack{animation-play-state:paused}.ptrack img{height:150px;width:auto;display:block;background:var(--soft)}@keyframes pdefil{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.ptrack{animation:none}}.alb{padding:0 0 40px}.albh{position:sticky;top:0;z-index:3;background:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.albh .t{flex:1;display:flex;flex-direction:column}.albh .t b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}.albh .t span{font-size:12px;color:var(--muted)}.albh .btn{min-height:40px;font-size:10.5px;letter-spacing:.14em;padding:0 12px}.grid{display:flex;flex-wrap:wrap;gap:4px;padding:4px}.grid a{display:block;position:relative;background:var(--soft);overflow:hidden}.grid a i{display:block}.grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.grid:after{content:"";flex-grow:999}.lb{position:fixed;inset:0;z-index:20;background:#0c0c0c;display:flex;flex-direction:column;color:#fff}.lb[hidden]{display:none}.lbt{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px}.lbt span{flex:1;font-size:13px;color:rgba(255,255,255,.7)}.lbt a,.lbt button{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;text-decoration:none;cursor:pointer}.lbt button.x{border:0;font-size:24px;padding:4px 10px;letter-spacing:0}.lbi{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}.lbi img{max-width:100%;max-height:100%;object-fit:contain}.lbn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.35);border:0;color:#fff;font-size:30px;width:44px;height:64px;cursor:pointer}.lbn.p{left:0}.lbn.n{right:0}.share{padding-top:26px}.share h2{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.15;margin:0 0 4px}.share p{margin:0;color:var(--muted);font-size:15px}.qrbox{margin:16px auto 0;width:200px;padding:14px;background:#fff;border:1px solid var(--line)}.qrbox canvas{display:block;width:100%;height:auto}.share .row2b{margin-top:14px}.share .link{align-self:center;margin:12px auto 0;display:block}.wall small{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:rgba(255,255,255,.75);font-size:11px}
+.steps{display:flex;gap:8px;margin:16px 0 0}.steps div{flex:1;background:var(--soft);padding:10px;font-size:12.5px;line-height:1.35}.steps b{display:block;font-family:var(--serif);font-weight:400;font-size:20px}
+.sizes{margin:16px 0 0;display:flex;flex-direction:column;gap:8px}.sz{margin:0!important;text-transform:none!important;letter-spacing:0!important;font-size:15px;color:var(--ink);font-weight:400;display:flex;align-items:center;border:1px solid var(--line);padding:12px 14px;gap:12px;cursor:pointer}.sz:has(input:checked){border-color:var(--ink)}.sz input{accent-color:#1a1918}
+.sz .d{flex:1;display:flex;flex-direction:column}.sz .d b{font-weight:500}.sz .d span{font-size:12.5px;color:var(--muted);text-transform:none;letter-spacing:0}.sz s{color:var(--muted);font-size:13px}.sz strong{font-family:var(--serif);font-weight:400;font-size:22px}
+.count{margin:14px 0 0;background:#fbf6ee;border-left:3px solid #b8925a;padding:10px 12px;font-size:14px}
+.mus{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid rgba(26,25,24,.18);background:rgba(255,255,255,.92);color:#1a1918;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:.55}.mus.on{opacity:1;animation:muspulse 2.4s ease-in-out infinite}@keyframes muspulse{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.mus.on{animation:none}}
+.sl{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;animation:phvid3 18s ease-in-out infinite}.sl i{position:absolute;inset:0;overflow:hidden}.sl i.on{z-index:2}.sl i.out{z-index:1}.sl b{position:absolute;inset:-6%;background-size:cover;background-position:center;animation:kb 5s ease-out forwards}
+.sl i.tFade{animation:tFade 1.4s ease forwards}.sl i.tZoom{animation:tZoom 1.4s cubic-bezier(.2,.7,.2,1) forwards}.sl i.tSlide{animation:tSlide 1.2s cubic-bezier(.2,.7,.2,1) forwards}.sl i.tIris{animation:tIris 1.5s ease-in-out forwards}.sl i.tBlur{animation:tBlur 1.5s ease forwards}.sl i.tRise{animation:tRise 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes tFade{from{opacity:0}to{opacity:1}}@keyframes tZoom{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:scale(1)}}@keyframes tSlide{from{opacity:.3;transform:translateX(100%)}to{opacity:1;transform:none}}@keyframes tIris{from{clip-path:circle(0% at 50% 45%)}to{clip-path:circle(80% at 50% 45%)}}@keyframes tBlur{from{opacity:0;filter:blur(14px) brightness(1.5)}to{opacity:1;filter:none}}@keyframes tRise{from{opacity:0;transform:translateY(18%) scale(1.06)}to{opacity:1;transform:none}}@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(var(--kx,0),var(--ky,0))}}
+@media (prefers-reduced-motion:reduce){.sl i,.sl b{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="center"><p class="muted">Chargement de votre espace…</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+var HOOK='https://hook.eu1.make.com/6nnxb98n0ytnw2abjia5s9o5bq1ugxd7';
+var KEY='lmoh_espace_code';
+var PRESTA=[['lieu','Lieu de réception','Nom du contact sur place'],['planner','Wedding planner, organisation','Nom'],['traiteur','Traiteur','Nom'],['fleuriste','Fleuriste','Nom'],['deco','Décorateur, scénographie','Nom'],['patissier','Pâtissier, pièce montée','Nom'],['dj','DJ, musiciens, animation','Nom'],['coiffure','Coiffure','Nom'],['maquillage','Maquillage','Nom'],['robe','Robe, costume (créateur ou boutique)','Nom'],['negafa','Négafa','Nom'],['autre','Autre prestataire','Nom et métier']];
+var WA='https://wa.me/33651287900?text='+encodeURIComponent('Bonjour Lmoh, j’ai une question sur notre mariage : ');
+var app=document.getElementById('app'),D=null,CODE='',LIV={};
+var HOOK_LIV='https://hook.eu1.make.com/9flwb01bnmb7co5w99d47vppaih5xnsl';
+var TV=[['60 × 40 cm','Pour un bureau, une chambre',99],['75 × 50 cm','Le plus choisi, au-dessus d’un buffet',149],['90 × 60 cm','Pour un salon, au-dessus d’un canapé',229]];
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function v(k){return D&&D[k]?String(D[k]):''}
+function BB(){return v('type')==='bebe'}
+var MUS='../maquette/musique/musique-emotion-bebe.mp3';
+function initMusic(){if(document.getElementById('mus'))return;var a=new Audio(MUS);a.loop=true;a.volume=.45;a.preload='auto';var b=document.createElement('button');b.id='mus';b.className='mus';b.setAttribute('aria-label','Couper la musique');b.innerHTML='&#9835;';document.body.appendChild(b);a.onerror=function(){b.remove()};var on=false,muted=false;
+  function start(){if(on||muted)return;a.play().then(function(){on=true;b.classList.add('on')}).catch(function(){})}
+  ['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){window.addEventListener(ev,start,{passive:true})});
+  b.onclick=function(e){e.stopPropagation();if(on){a.pause();on=false;muted=true;b.classList.remove('on');b.setAttribute('aria-label','Mettre la musique')}else{muted=false;start();b.setAttribute('aria-label','Couper la musique')}};start()}
+function insta(x){x=String(x||'').trim();if(!x)return '';x=x.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,'').replace(/[\/?#].*/,'').replace(/^@+/,'').replace(/\s+/g,'');return x?'@'+x:''}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},3200)}
+function post(p){return fetch(HOOK,{method:'POST',body:new URLSearchParams(p)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})}
+function first(n){return String(n||'').trim().split(/\s+/)[0]||''}
+function prestaMap(){var m={};(D.prestataires||[]).forEach(function(p){m[p.k||p.type]=p});return m}
+function prestaCount(){return (D.prestataires||[]).filter(function(p){return p.nom||p.tel||p.instagram}).length}
+function daysLeft(){if(!v('date'))return null;var d=new Date(v('date')+'T12:00:00'),n=new Date();n.setHours(12,0,0,0);return Math.round((d-n)/864e5)}
+function dateFr(){if(!v('date'))return '';try{return new Date(v('date')+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return v('date')}}
+function filled(keys){return keys.filter(function(k){return v(k)}).length}
+function status(){
+  var j=['date','ceremonie','reception','reception_adresse','formule','contact_nom'],dr=['deroule','groupes'],vo=['nom1','nom2','email','tel'];
+  var tot=j.length+dr.length+vo.length+3,got=filled(j)+filled(dr)+filled(vo)+Math.min(prestaCount(),3);
+  return {pct:Math.round(got*100/tot),j:filled(j)===j.length,dr:filled(dr)===dr.length,vo:filled(vo)===vo.length,pc:prestaCount()};
+}
+function chev(){return '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg>'}
+function waIcon(c){return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.2c-4.9 0-8.8 3.5-8.8 7.9 0 2.3 1.1 4.4 2.9 5.9l-.9 3.6 3.8-2.1c.9.3 1.9.4 3 .4 4.9 0 8.8-3.5 8.8-7.8S16.9 3.2 12 3.2z"/></svg>'}
+function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+
+function home(){
+  var s=status(),dl=daysLeft(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+  var conf=v('verifie');try{if(localStorage.getItem('lmoh_conf_'+CODE))conf='oui'}catch(e){}
+  var h='<header class="hero" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div>'+
+  '<div class="hero-txt"><span class="kick">'+(BB()?'Votre espace':'Votre espace mariés')+'</span><h1>'+names+'</h1><span class="sub">'+E(dateFr())+(v('reception')?' · '+E(v('reception')):'')+'</span></div></header>'+
+  '<div class="cards">'+(dl!=null&&dl>=0?'<div class="card"><span class="big">'+(dl===0?'Jour J':'J–'+dl)+'</span><span class="small">'+(dl===0?'C’est aujourd’hui':'avant le grand jour')+'</span></div>':'')+
+  '<div class="card" style="flex:1.4"><span class="small">Votre fiche est complète à</span><span class="bar"><i><b style="width:'+s.pct+'%"></b></i><strong>'+s.pct+'&nbsp;%</strong></span></div></div>';
+  if(dl!=null&&dl>0&&dl<=75&&!conf){h+='<section class="alert"><h2>J–'+dl+' : tout est à jour ?</h2><p>Vérifiez le déroulé et vos prestataires. Lmoh se coordonne avec eux avant le jour J.</p><div class="row2b"><button class="btn sm" id="okBtn">Tout est à jour</button><a class="btn sm alt" href="#'+CODE+'/presta">Je modifie</a></div></section>'}
+  h+='<nav class="menu" aria-label="Votre mariage">'+
+  item('journee','Votre journée',s.j?'<span class="st ok">Complète</span>':'<span class="st todo">À compléter</span>')+
+  item('deroule','Le déroulé et les photos de groupe',s.dr?'<span class="st ok">Complet</span>':'<span class="st todo">À compléter</span>')+
+  item('presta','Vos prestataires',s.pc?'<span class="st">'+s.pc+' renseigné'+(s.pc>1?'s':'')+'</span>':'<span class="st todo">À compléter</span>')+
+  item('vous','Vous deux et vos accords',s.vo?'<span class="st ok">Complet</span>':'<span class="st todo">À compléter</span>')+
+  (LIV.film||LIV.galerie?item('film',LIV.film?'Votre film':'Vos photos','<span class="st ok">'+(LIV.film?'Votre film est prêt':'Vos photos sont prêtes')+'</span>'):'<a href="../#/client"><span class="t"><span class="n">Vos photos et votre film</span><span class="st">Disponibles ici après le mariage</span></span>'+chev()+'</a>')+'</nav>';
+  if(!standalone()&&!localStorage.getItem('lmoh_install_ok')){h+='<section class="install"><strong>Gardez votre espace sur votre téléphone</strong><ol><li>Touchez le bouton Partager (iPhone) ou le menu ⋮ (Android).</li><li>Choisissez « Sur l’écran d’accueil ».</li></ol><button class="link" id="instOk">J’ai compris</button></section>'}
+  h+='<div class="foot"><a class="btn" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#fff')+'Une question ? Écrire à Lmoh</a><p class="small" style="margin:0;text-align:center">Votre lien est personnel : ne le partagez qu’avec vos proches.</p></div>';
+  app.innerHTML=h;
+  var ok=document.getElementById('okBtn');if(ok)ok.onclick=function(){ok.disabled=true;post({action:'confirm',code:CODE}).then(function(){D.verifie='oui';try{localStorage.setItem('lmoh_conf_'+CODE,'1')}catch(e){}toast('Merci ! Lmoh est prévenu.');home()}).catch(function(){ok.disabled=false;toast('Ça n’a pas fonctionné, réessayez.')})};
+  var io=document.getElementById('instOk');if(io)io.onclick=function(){try{localStorage.setItem('lmoh_install_ok','1')}catch(e){}io.parentNode.remove()};
+}
+function item(id,t,st){return '<a href="#'+CODE+'/'+id+'"><span class="t"><span class="n">'+t+'</span>'+st+'</span>'+chev()+'</a>'}
+function top(t,intro){return '<div class="top"><a class="back" href="#'+CODE+'" aria-label="Retour à l’accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1918" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></a><span class="kick">'+E(first(v('nom1')))+' &amp; '+E(first(v('nom2')))+'</span></div><div class="view"><h1>'+t+'</h1>'+(intro?'<p class="intro">'+intro+'</p>':'')}
+function inp(k,l,type,extra){return '<label for="f_'+k+'">'+l+'</label><input id="f_'+k+'" name="'+k+'" type="'+(type||'text')+'" value="'+E(v(k))+'" '+(extra||'')+'>'}
+function area(k,l,rows,ph){return '<label for="f_'+k+'">'+l+'</label><textarea id="f_'+k+'" name="'+k+'" rows="'+(rows||4)+'" placeholder="'+E(ph||'')+'">'+E(v(k))+'</textarea>'}
+function chk(k,t){return '<label class="check"><input type="checkbox" name="'+k+'" '+(v(k)==='oui'?'checked':'')+'><span>'+t+'</span></label>'}
+function saveBar(){return '<div class="save"><button class="btn" type="submit" style="width:100%">Enregistrer</button></div></form></div>'}
+
+var VIEWS={
+ journee:function(){var f=v('formule');return top('Votre journée')+'<form id="fm" novalidate>'+inp('date','Date du mariage','date')+inp('invites','Nombre d’invités (environ)','number','min="0" step="10" inputmode="numeric"')+inp('ceremonie','Lieu de la cérémonie (nom et ville)')+inp('reception','Lieu de la réception (nom)')+inp('reception_adresse','Adresse du lieu de réception')+
+  '<label>Prestation réservée</label><div class="chips">'+['photo','vidéo','photo et vidéo'].map(function(x){return '<label class="chip"><input type="radio" name="formule" value="'+x+'" '+(f===x?'checked':'')+'><span>'+x.charAt(0).toUpperCase()+x.slice(1)+'</span></label>'}).join('')+'</div>'+
+  inp('contact_nom','Contact sur place le jour J (témoin, organisateur)')+inp('contact_tel','Son téléphone','tel','autocomplete="off"')+saveBar()},
+ deroule:function(){return top('Le déroulé et les photos de groupe','Indiquez les horaires prévus, même approximatifs. Vous pourrez les ajuster jusqu’au dernier moment.')+'<form id="fm" novalidate>'+area('deroule','Le déroulé prévu',7,'Ex. 10 h préparatifs, 15 h cérémonie, 16 h 30 cocktail…')+area('groupes','Les photos de groupe indispensables',5,'Ex. les mariés avec chaque famille, les témoins…')+saveBar()},
+ presta:function(){var m=prestaMap();return top('Vos prestataires','Ajoutez-les au fur et à mesure. Chaque changement est envoyé à Lmoh.')+'<form id="fm" novalidate>'+
+  PRESTA.map(function(p){var x=m[p[0]]||{};return '<div class="pr"><h3>'+p[1]+'</h3><div class="g"><input type="text" name="p_'+p[0]+'_nom" placeholder="'+p[2]+'" aria-label="'+p[1]+' : '+p[2].toLowerCase()+'" value="'+E(x.nom)+'"><input type="tel" name="p_'+p[0]+'_tel" placeholder="Téléphone" aria-label="'+p[1]+' : téléphone" value="'+E(x.tel)+'"><input type="text" name="p_'+p[0]+'_ig" placeholder="Instagram (@…)" aria-label="'+p[1]+' : compte Instagram" autocapitalize="none" value="'+E(x.instagram)+'"></div></div>'}).join('')+
+  chk('contact_presta','Lmoh peut contacter ces prestataires pour préparer le reportage (horaires, accès, déroulé).')+chk('mention_presta','Lmoh peut citer et identifier ces prestataires dans ses publications (Instagram, site).')+saveBar()},
+ vous:function(){return top('Vous deux et vos accords')+'<form id="fm" novalidate>'+inp('nom1','Prénom et nom')+inp('nom2','Prénom et nom')+inp('email','E-mail','email','autocomplete="email"')+inp('tel','Téléphone','tel','autocomplete="tel"')+inp('adresse','Adresse postale (pour vos tirages ou votre album)','text','autocomplete="street-address"')+
+  area('envies','Ce qui compte le plus pour vous ce jour-là',4)+inp('instagram','Vos comptes Instagram (facultatif)','text','autocapitalize="none" placeholder="@…"')+
+  chk('image','Nous autorisons LMOH Photography à publier une sélection de nos photos et vidéos sur son site et ses réseaux, sans nos noms.')+chk('offres','Nous acceptons de recevoir les offres de LMOH Photography (anniversaire de mariage, naissance, tableau photo interactif…).')+saveBar()}
+};
+function collect(f,view){
+  var n=JSON.parse(JSON.stringify(D));
+  if(view==='presta'){
+    n.prestataires=PRESTA.map(function(p){var g=function(s){var el=f.elements['p_'+p[0]+'_'+s];return el?el.value.trim():''};return {k:p[0],type:p[1],nom:g('nom'),tel:g('tel'),instagram:insta(g('ig'))}}).filter(function(p){return p.nom||p.tel||p.instagram});
+    n.contact_presta=f.elements.contact_presta.checked?'oui':'non';n.mention_presta=f.elements.mention_presta.checked?'oui':'non';
+  }else{
+    [].slice.call(f.elements).forEach(function(el){if(!el.name)return;if(el.type==='checkbox')n[el.name]=el.checked?'oui':'non';else if(el.type==='radio'){if(el.checked)n[el.name]=el.value}else n[el.name]=el.value.trim()});
+  }
+  return n;
+}
+function payload(n){
+  var pr=(n.prestataires||[]);
+  var p={action:'save',code:CODE,type:'mariage',data:JSON.stringify(n),prestataires:JSON.stringify(pr.map(function(x){return {type:x.type,nom:x.nom,tel:x.tel,instagram:x.instagram}})),presta_resume:pr.map(function(x){return x.type+' : '+[x.nom,x.instagram,x.tel].filter(Boolean).join(', ')}).join(' | ')};
+  ['nom1','nom2','email','tel','adresse','date','invites','ceremonie','reception','reception_adresse','formule','contact_nom','contact_tel','deroule','groupes','envies','instagram','source','image','offres','contact_presta','mention_presta'].forEach(function(k){p[k]=n[k]||''});
+  return p;
+}
+function finOffre(){if(!LIV.fin)return null;var f=new Date(LIV.fin+'T23:59:59'),n=new Date();var j=Math.ceil((f-n)/864e5);return j>=0?{j:j,txt:f.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}:null}
+function filmView(){
+  var off=finOffre(),film=!!LIV.film,nph=PH().length,names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+  var h='<header class="hero fh" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div><div class="hero-txt"><span class="kick" style="color:#fff">'+names+'</span><h1>'+(film&&nph?'Votre film et vos photos sont prêts':film?'Votre film est prêt':'Vos photos sont prêtes')+'</h1></div></header>'+
+  '<div class="fv">'+(past()?'':'<a class="fback" href="#'+CODE+'">← Retour à mon espace</a>');
+  if(film){h+='<div class="player"><iframe src="'+E(LIV.film)+'" title="Votre film de mariage" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'+
+   '<p class="small fmeta">Si la lecture ne démarre pas tout de suite, patientez quelques secondes : votre film se prépare.</p>'+
+   (LIV.dl?'<a class="btn" href="'+E(LIV.dl)+'" target="_blank" rel="noopener">Télécharger en qualité originale</a>':'')}
+  h+=photoStrip();
+  h+=shareBlock();
+  if(LIV.galerie&&!nph){h+='<a class="btn'+(film?' alt':'')+'" style="margin-top:10px" href="'+E(LIV.galerie)+'" target="_blank" rel="noopener">Voir et télécharger vos photos</a>'}
+  if(LIV.teaser){h+='<div class="teaser"><div><b>Votre teaser</b><p>Le format idéal pour Instagram et vos proches.</p><a href="'+E(LIV.teaser)+'" target="_blank" rel="noopener">Regarder et télécharger le teaser</a></div></div>'}
+  h+='<div class="fsep"></div><section class="offer">'+(off?'<span class="badge">Offre de livraison · −15 %</span>':'')+
+   '<h2>'+(film?'Gardez votre film au mur':'Vos photos, vivantes au mur')+'</h2>'+
+   '<p>Votre plus belle photo, imprimée sur toile et encadrée. Approchez votre téléphone du petit repère au coin du cadre : '+(film?'votre film démarre':'un diaporama de vos plus belles photos démarre, en musique')+'. Sans application, sans QR code.</p>'+
+   wall()+
+   '<div class="steps"><div><b>1</b>Vous choisissez la photo et la taille</div><div><b>2</b>Je prépare et teste votre tableau</div><div><b>3</b>Livré chez vous dans un coffret</div></div>'+
+   '<div class="sizes" role="radiogroup" aria-label="Taille du tableau">'+TV.map(function(t,i){var p=off?Math.round(t[2]*0.85):t[2];return '<label class="sz"><input type="radio" name="tv" value="'+i+'" '+(i===1?'checked':'')+'><span class="d"><b>'+t[0]+'</b><span>'+t[1]+'</span></span>'+(off?'<s>'+t[2]+' €</s>':'')+'<strong>'+p+' €</strong></label>'}).join('')+'</div>'+
+   (off?'<div class="count">−15 % jusqu’au <b>'+off.txt+'</b>'+(off.j>0?', encore <b>'+off.j+' jour'+(off.j>1?'s':'')+'</b>':', <b>dernier jour</b>')+'.</div>':'')+
+   '<button class="btn" id="tvGo" style="width:100%;margin-top:14px">Je choisis ma photo</button>'+
+   '<a class="btn alt" style="margin-top:10px" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#1a1918')+'Poser une question</a>'+
+   '<p class="small" style="margin:10px 0 0">Cadre noir mat ou blanc inclus · livraison offerte en France · environ 2 semaines.</p></section></div>';
+  app.innerHTML=h;initHand();initShare();var ps=document.getElementById('pstrip');if(ps){ps.onclick=function(){location.hash='#'+CODE+'/photos'};ps.onkeydown=function(e){if(e.key==='Enter')ps.onclick()}}
+  document.getElementById('tvGo').onclick=function(){var c=document.querySelector('input[name=tv]:checked'),i=c?+c.value:1,t=TV[i],p=off?Math.round(t[2]*0.85):t[2];
+    window.open('https://wa.me/33651287900?text='+encodeURIComponent('Bonjour Lmoh, nous aimerions commander le Tableau Vivant en '+t[0]+' ('+p+' €'+(off?', offre de livraison':'')+'). Pouvez-vous nous aider à choisir la photo ? Code espace : '+CODE),'_blank','noopener')};
+}
+function dimg(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||1600)}
+function heroBg(){return LIV.couv?'background-image:url(\''+dimg(LIV.couv,1600)+'\');background-position:'+E(LIV.couvpos||'center 35%'):'background-image:url(../photos/couple/p1020416.jpg)'}
+var HANDS={v:{src:'../maquette/main-telephone-vert.png',w:896,h:1184,k:[6,-6,0,1.45],q:[172,146,421,141,278,775]},h:{src:'../maquette/main-telephone-horiz2.png',w:1184,h:896,k:[40,0,-40,2.0],q:[298,196,887,200,290,496]}},HKEY={};
+function keyHand(o,cv){if(HKEY[o]){draw(HKEY[o]);return}var H=HANDS[o],im=new Image();im.onload=function(){var w=420,h=Math.round(w*H.h/H.w),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0,w,h);try{var d=x.getImageData(0,0,w,h),p=d.data,k=H.k;for(var i=0;i<p.length;i+=4){var a=k[0]*p[i]/255+k[1]*p[i+1]/255+k[2]*p[i+2]/255+k[3];p[i+3]=a<=0?0:a>=1?255:a*255}x.putImageData(d,0,0)}catch(e){}HKEY[o]=c;draw(c)};im.src=H.src;
+  function draw(src){cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0)}}
+function placeHand(hd,o){var H=HANDS[o],q=H.q,s=hd.querySelector('.scr');hd.className='hd '+o;
+  s.style.left=(q[0]/H.w*100)+'%';s.style.top=(q[1]/H.h*100)+'%';s.style.width=((q[2]-q[0])/H.w*100)+'%';s.style.height=((q[5]-q[1])/H.h*100)+'%';
+  s.style.transform='matrix(1,'+((q[3]-q[1])/(q[2]-q[0])).toFixed(4)+','+((q[4]-q[0])/(q[5]-q[1])).toFixed(4)+',1,0,0)';
+  keyHand(o,hd.querySelector('canvas'))}
+window.lmohClip=function(img){var hd=img.closest('.hd');if(hd)placeHand(hd,img.naturalWidth>=img.naturalHeight?'h':'v')};
+function wall(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
+  var pid=LIV.tel||LIV.tab,poster=pid?'<div style="background-image:url(\''+dimg(pid,500)+'\')"></div>':'<div></div>';
+  var clip=LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onload="lmohClip(this)" onerror="this.remove()">':(PH().length?'<div class="sl" id="sl" aria-hidden="true"></div>':'');
+  return '<div class="wall"><div class="frame">'+t+'</div><div class="hd" id="hd"><canvas aria-hidden="true"></canvas><div class="scr">'+poster+clip+'</div></div><small>Approche ton téléphone, et la magie opère.</small></div>'}
+function initHand(){var hd=document.getElementById('hd');if(hd&&!/\b[hv]\b/.test(hd.className))placeHand(hd,LIV.clip?'h':'v');initSlides()}
+function initSlides(){var sl=document.getElementById('sl');if(!sl)return;var L=PH(),por=L.filter(function(p){return prat(p)<0.95}),src=por.length>=6?por:L,n=Math.min(12,src.length),st=src.length/n,pick=[];
+  for(var i=0;i<n;i++)pick.push(src[Math.floor(i*st)]);
+  var T=['tFade','tZoom','tSlide','tIris','tBlur','tRise'],cur=null,k=0,last='';
+  pick.forEach(function(p){var im=new Image();im.src=dimg(p.id,700)});
+  function next(){if(!document.body.contains(sl)){clearInterval(sl._t);return}var p=pick[k%pick.length];k++;
+    var t;do{t=T[Math.floor(Math.random()*T.length)]}while(t===last&&T.length>1);last=t;
+    var el=document.createElement('i'),b=document.createElement('b');b.style.backgroundImage='url(\''+dimg(p.id,700)+'\')';
+    b.style.setProperty('--kx',(Math.random()*8-4).toFixed(1)+'%');b.style.setProperty('--ky',(Math.random()*8-4).toFixed(1)+'%');
+    el.appendChild(b);el.className='on '+t;sl.appendChild(el);
+    if(cur){var o=cur;o.className='out';setTimeout(function(){o.remove()},1500)}cur=el}
+  next();clearInterval(sl._t);sl._t=setInterval(next,3400)}
+function PH(){return Array.isArray(LIV.photos)?LIV.photos:[]}
+function prat(p){var m=p.imageMediaMetadata||{};return m.width&&m.height?m.width/m.height:1.5}
+function pdl(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download'}
+function photoStrip(){var L=PH();if(!L.length)return '';var n=Math.min(24,L.length),st=L.length/n,pick=[];for(var i=0;i<n;i++)pick.push(L[Math.floor(i*st)]);
+  var im=pick.map(function(p){return '<img src="'+dimg(p.id,500)+'" alt="" loading="lazy" style="aspect-ratio:'+prat(p).toFixed(3)+'">'}).join('');
+  return '<section class="psec"><h2>Vos photos</h2><p>'+L.length+' '+(BB()?'photos du shooting et de la cérémonie':'photos de votre mariage')+'. Touchez la bande pour ouvrir l’album : vous pouvez les voir en grand et les télécharger une par une ou toutes ensemble.</p>'+
+  '<div class="pstrip" id="pstrip" role="link" tabindex="0" aria-label="Ouvrir l’album photo"><div class="ptrack">'+im+im+'</div></div>'+
+  '<a class="btn" style="margin-top:14px" href="#'+CODE+'/photos">Ouvrir l’album</a></section>'}
+function albumView(){var L=PH(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+  var h='<div class="alb"><div class="albh"><a class="back" href="#'+CODE+'/film" aria-label="Retour"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1918" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></a><span class="t"><b>'+names+'</b><span>'+L.length+' photos</span></span>'+
+  (LIV.dossier?'<a class="btn" href="https://drive.google.com/drive/folders/'+encodeURIComponent(LIV.dossier)+'" target="_blank" rel="noopener">Tout télécharger</a>':'')+'</div><div class="grid" id="grid">'+
+  L.map(function(p,i){var r=prat(p);return '<a href="#" data-i="'+i+'" style="flex:'+r.toFixed(3)+' 1 '+Math.round(r*95)+'px"><i style="padding-bottom:'+(100/r).toFixed(2)+'%"></i><img src="'+dimg(p.id,500)+'" alt="Photo '+(i+1)+'" loading="lazy"></a>'}).join('')+
+  '</div></div><div class="lb" id="lb" hidden><div class="lbt"><span id="lbc"></span><a id="lbd" href="#" target="_blank" rel="noopener">Télécharger</a><button class="x" id="lbx" aria-label="Fermer">×</button></div><div class="lbi"><img id="lbimg" alt=""><button class="lbn p" id="lbp" aria-label="Photo précédente">‹</button><button class="lbn n" id="lbn" aria-label="Photo suivante">›</button></div></div>';
+  app.innerHTML=h;var cur=0,lb=document.getElementById('lb'),im=document.getElementById('lbimg');
+  function open(i){cur=(i+L.length)%L.length;var p=L[cur];im.src=dimg(p.id,500);var big=new Image();big.onload=function(){if(L[cur]===p)im.src=big.src};big.src=dimg(p.id,2000);
+    document.getElementById('lbc').textContent=(cur+1)+' / '+L.length;document.getElementById('lbd').href=pdl(p.id);lb.hidden=false;document.body.style.overflow='hidden'}
+  function close(){lb.hidden=true;document.body.style.overflow=''}
+  document.getElementById('grid').onclick=function(e){var a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();open(+a.getAttribute('data-i'))};
+  document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=function(){open(cur-1)};document.getElementById('lbn').onclick=function(){open(cur+1)};
+  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)open(cur+(dx<0?1:-1));sx=null});
+  document.onkeydown=function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)}}
+function shareUrl(){return location.origin+'/espace/#'+CODE+'/film'}
+function qrDraw(cv,url,px){if(typeof qrcode!=='function')return false;var q=qrcode(0,'M');q.addData(url);q.make();var n=q.getModuleCount(),m=4,s=Math.floor(px/(n+2*m));cv.width=cv.height=s*(n+2*m);var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#1a1918';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+m)*s,(r+m)*s,s,s);return true}
+function loadQR(cb){if(typeof qrcode==='function')return cb();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=cb;document.head.appendChild(sc)}
+function shareBlock(){var nph=PH().length,f=!!LIV.film,what=f&&nph?'votre film et vos photos':f?'votre film':'vos photos';
+  return '<section class="share"><h2>Partagez-le avec vos proches</h2><p>Gardez ce QR code et envoyez-le à votre famille et à vos amis : en le scannant, ils retrouvent '+what+'.</p>'+
+  '<div class="qrbox"><canvas id="qr" aria-label="QR code de votre espace"></canvas></div>'+
+  '<button class="btn" id="flyerBtn" style="width:100%;margin-top:16px">Télécharger le flyer à partager</button>'+
+  '<button class="link" id="copyBtn">Copier le lien</button></section>'}
+function makeFlyer(done){var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),nph=PH().length,f=!!LIV.film;
+  var n1=first(v('nom1')),n2=first(v('nom2'));
+  function finish(img){x.fillStyle='#1a1918';x.fillRect(0,0,W,H);
+    var ph=780;if(img){var r=Math.max(W/img.width,ph/img.height),iw=img.width*r,ih=img.height*r,pos=String(LIV.couvpos||'50% 35%').split(' '),px=parseFloat(pos[0])/100||.5,py=parseFloat(pos[1])/100||.35;x.drawImage(img,(W-iw)*px,(ph-ih)*py,iw,ih)}
+    var g=x.createLinearGradient(0,ph-260,0,ph);g.addColorStop(0,'rgba(26,25,24,0)');g.addColorStop(1,'rgba(26,25,24,.85)');x.fillStyle=g;x.fillRect(0,0,W,ph);
+    x.fillStyle='#f5f1ea';x.fillRect(0,ph,W,H-ph);
+    x.textAlign='center';x.fillStyle='#fff';x.font='400 84px "Bodoni Moda", Georgia, serif';x.fillText(n1+' & '+n2,W/2,ph-90);
+    x.font='400 30px Jost, Arial, sans-serif';x.fillText(dateFr().toUpperCase().split('').join(String.fromCharCode(8202)),W/2,ph-36);
+    x.fillStyle='#1a1918';x.textAlign='left';x.font='italic 400 46px "Bodoni Moda", Georgia, serif';
+    var q=document.createElement('canvas');qrDraw(q,shareUrl(),400);var qs=400,qx=W-90-qs,qy=ph+(H-ph-qs)/2;x.fillStyle='#fff';x.fillRect(qx-14,qy-14,qs+28,qs+28);x.drawImage(q,qx,qy,qs,qs);
+    x.fillStyle='#1a1918';var tx=90,ty=ph+130;(f&&nph?['Notre film','et nos photos','de mariage']:f?['Notre film','de mariage']:(BB()?['Les photos','de notre bébé']:['Nos photos','de mariage'])).forEach(function(l){x.fillText(l,tx,ty);ty+=58});
+    x.font='400 30px Jost, Arial, sans-serif';x.fillStyle='#6b665f';ty+=30;x.fillText('Scannez le QR code',tx,ty);x.fillText('avec votre téléphone',tx,ty+42);
+    x.font='600 22px Jost, Arial, sans-serif';x.fillStyle='#1a1918';x.fillText('LMOH PHOTOGRAPHY',tx,H-70);
+    cv.toBlob(function(b){done(b)},'image/jpeg',.92)}
+  function go(){if(!LIV.couv)return finish(null);var im=new Image();im.crossOrigin='anonymous';im.onload=function(){try{var t=document.createElement('canvas');t.width=t.height=2;t.getContext('2d').drawImage(im,0,0,2,2);t.getContext('2d').getImageData(0,0,1,1);finish(im)}catch(e){finish(null)}};im.onerror=function(){finish(null)};im.src='https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.couv)+'=w1400'}
+  var fl=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('84px "Bodoni Moda"'),document.fonts.load('italic 46px "Bodoni Moda"'),document.fonts.load('30px Jost')]):Promise.resolve();fl.then(go,go)}
+function initShare(){var cv=document.getElementById('qr');if(!cv)return;loadQR(function(){qrDraw(cv,shareUrl(),400)});
+  document.getElementById('copyBtn').onclick=function(){var u=shareUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Lien copié.')},function(){prompt('Copiez ce lien :',u)})};
+  var b=document.getElementById('flyerBtn');b.onclick=function(){b.disabled=true;b.textContent='Préparation…';loadQR(function(){makeFlyer(function(blob){b.disabled=false;b.textContent='Télécharger le flyer à partager';if(!blob){toast('Le flyer n’a pas pu être créé.');return}
+    var name='flyer-'+(first(v('nom1'))+'-'+first(v('nom2'))).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g,'')+'.jpg',file;try{file=new File([blob],name,{type:'image/jpeg'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:BB()?'Nos photos':'Notre mariage'}).catch(function(){})}
+    else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}})})}}
+function wallOld(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
+  var pid=LIV.tel||LIV.tab,poster=pid?dimg(pid,500):'';
+  var p=(poster?'<div class="own" style="background-image:url(\''+poster+'\')"></div>':'<div></div>')+(LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onload="var h=this.closest(\'.hd\');if(h&&this.naturalWidth>this.naturalHeight)h.classList.add(\'hz\')" onerror="this.remove()">':'');
+  return '<div class="wall"><div class="frame">'+t+'</div><div class="hd"><svg class="hand bk" viewBox="0 0 150 160" aria-hidden="true"><g fill="#dcaa88" stroke="#b8846a" stroke-width="1"><path d="M34 14 C60 4 96 2 112 22 C122 36 124 60 128 84 L146 160 L46 160 C38 128 30 96 28 60 Z"/><rect x="7" y="8" width="26" height="15" rx="7.5"/><rect x="5" y="26" width="28" height="15" rx="7.5"/><rect x="7" y="44" width="26" height="15" rx="7.5"/><rect x="11" y="62" width="22" height="14" rx="7"/></g></svg><div class="ph">'+p+'</div><svg class="hand fr" viewBox="0 0 150 160" aria-hidden="true"><path d="M118 104 C104 84 92 64 84 46" fill="none" stroke="#b8846a" stroke-width="18" stroke-linecap="round"/><path d="M118 104 C104 84 92 64 84 46" fill="none" stroke="#e2b394" stroke-width="16" stroke-linecap="round"/></svg></div><small>Approche ton téléphone, et la magie opère.</small></div>'}
+function past(){var d=daysLeft();return d!=null&&d<0}
+function waitView(){app.innerHTML='<header class="hero fh" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div><div class="hero-txt"><span class="kick" style="color:#fff">'+E(first(v('nom1')))+' &amp; '+E(first(v('nom2')))+'</span><h1>'+(BB()?'Vos photos arrivent bientôt':'Votre film arrive bientôt')+'</h1></div></header><div class="fv"><p class="intro" style="margin:8px 0 18px">'+(BB()?'Je termine la sélection et les retouches des photos du shooting et de la cérémonie. Vous recevrez un SMS dès qu’elles seront prêtes, ici même.':'Je termine les derniers détails. Vous recevrez un SMS dès que votre film sera prêt, ici même.')+'</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#fff')+'Une question ? Écrire à Lmoh</a></div>'}
+function show(view){
+  if(view==='photos'&&PH().length){albumView();window.scrollTo(0,0);return}
+  if(past()){if(LIV.film||LIV.galerie||PH().length)filmView();else waitView();window.scrollTo(0,0);return}
+  if(view==='film'&&(LIV.film||LIV.galerie||PH().length)){filmView();window.scrollTo(0,0);return}
+  if(!VIEWS[view]){home();window.scrollTo(0,0);return}
+  app.innerHTML=VIEWS[view]();window.scrollTo(0,0);
+  var f=document.getElementById('fm');
+  f.addEventListener('submit',function(ev){ev.preventDefault();var n=collect(f,view);
+    if(view==='vous'&&(!n.nom1||!n.nom2||!/^\S+@\S+\.\S+$/.test(n.email||''))){toast('Indiquez vos deux noms et une adresse e-mail valide.');return}
+    var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enregistrement…';
+    post(payload(n)).then(function(){D=n;toast('Enregistré. Lmoh est prévenu.');location.hash='#'+CODE})
+    .catch(function(){b.disabled=false;b.textContent='Enregistrer';toast('L’enregistrement n’a pas fonctionné. Vérifiez votre connexion et réessayez.')});
+  });
+}
+function route(){var h=decodeURIComponent(location.hash.replace(/^#/,'')).split('/');if(h[0]!==CODE)return start();show(h[1]||'')}
+function fail(){app.innerHTML='<div class="center"><span class="kick muted">LMOH Photography</span><h1>Ce lien ne fonctionne pas</h1><p class="muted">Vérifiez que vous avez bien ouvert le lien reçu par SMS, ou écrivez-moi : je vous renvoie votre accès.</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#fff')+'Écrire à Lmoh</a></div>'}
+function start(){
+  var c=decodeURIComponent(location.hash.replace(/^#/,'')).split('/')[0].replace(/[^a-z0-9]/gi,'');
+  if(!c){try{c=localStorage.getItem(KEY)||''}catch(e){}if(c)history.replaceState(null,'','#'+c)}
+  if(!c){fail();return}
+  CODE=c;
+  post({action:'load',code:c}).then(function(t){var d=JSON.parse(t);if(!d||!d.nom1)throw new Error('vide');D=d;if(BB()){WA='https://wa.me/33651287900?text='+encodeURIComponent('Bonjour Lmoh, j’ai une question sur nos photos : ');initMusic()}try{localStorage.setItem(KEY,c)}catch(e){}return fetch(HOOK_LIV,{method:'POST',body:new URLSearchParams({code:c})}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(l){LIV=l||{};window.removeEventListener('hashchange',route);window.addEventListener('hashchange',route);route()})}).catch(fail);
+}
+start();
+})();
+</script>
+</body>
+</html>
