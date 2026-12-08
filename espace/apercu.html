@@ -239,7 +239,7 @@ function prat(p){var m=p.imageMediaMetadata||{};return m.width&&m.height?m.width
 function pdl(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download'}
 function photoStrip(){var L=PH();if(!L.length)return '';var n=Math.min(24,L.length),st=L.length/n,pick=[];for(var i=0;i<n;i++)pick.push(L[Math.floor(i*st)]);
   var im=pick.map(function(p){return '<img src="'+dimg(p.id,500)+'" alt="" loading="lazy" style="aspect-ratio:'+prat(p).toFixed(3)+'">'}).join('');
-  return '<section class="psec"><h2>Vos photos</h2><p>'+L.length+' photos de votre mariage. Touchez la bande pour ouvrir l’album : vous pouvez les voir en grand et les télécharger une par une ou toutes ensemble.</p>'+
+  return '<section class="psec"><h2>Vos photos</h2><p>'+L.length+' '+(BB()?'photos du shooting et de la cérémonie':'photos de votre mariage')+'. Touchez la bande pour ouvrir l’album : vous pouvez les voir en grand et les télécharger une par une ou toutes ensemble.</p>'+
   '<div class="pstrip" id="pstrip" role="link" tabindex="0" aria-label="Ouvrir l’album photo"><div class="ptrack">'+im+im+'</div></div>'+
   '<a class="btn" style="margin-top:14px" href="#'+CODE+'/photos">Ouvrir l’album</a></section>'}
 function albumView(){var L=PH(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
