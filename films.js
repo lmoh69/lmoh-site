@@ -32,7 +32,7 @@ Promise.all([
  fetch('films.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return {}})
 ]).then(function(a){
  var m=a[0],c=a[1]||{},L=c.labels||{},hide=c.hide||[];
- var vids=(m.videos||[]).filter(function(v){return hide.indexOf(slug(v))<0});
+ var vids=(m.videos||[]).filter(function(v){return hide.indexOf(slug(v))<0&&(!c.onlyOrder||(c.order||[]).indexOf(slug(v))>-1)});
  var isPro=function(v){var s=slug(v);return /^pro-/.test(s)||(c.proFilms||[]).indexOf(s)>-1};
  var order=c.order||[];
  vids.sort(function(x,y){var i=order.indexOf(slug(x)),j=order.indexOf(slug(y));return (i<0?999:i)-(j<0?999:j)});
