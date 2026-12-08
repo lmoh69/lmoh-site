@@ -190,7 +190,7 @@ function payload(n){
 function finOffre(){if(!LIV.fin)return null;var f=new Date(LIV.fin+'T23:59:59'),n=new Date();var j=Math.ceil((f-n)/864e5);return j>=0?{j:j,txt:f.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}:null}
 function filmView(){
   var off=finOffre(),film=!!LIV.film,nph=PH().length,names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
-  var h='<header class="hero fh" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div><div class="hero-txt"><span class="kick" style="color:#fff">'+names+'</span><h1>'+(film?'Votre film est prêt':'Vos photos sont prêtes')+'</h1></div></header>'+
+  var h='<header class="hero fh" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div><div class="hero-txt"><span class="kick" style="color:#fff">'+names+'</span><h1>'+(film&&nph?'Votre film et vos photos sont prêts':film?'Votre film est prêt':'Vos photos sont prêtes')+'</h1></div></header>'+
   '<div class="fv">'+(past()?'':'<a class="fback" href="#'+CODE+'">← Retour à mon espace</a>');
   if(film){h+='<div class="player"><iframe src="'+E(LIV.film)+'" title="Votre film de mariage" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'+
    '<p class="small fmeta">Si la lecture ne démarre pas tout de suite, patientez quelques secondes : votre film se prépare.</p>'+
