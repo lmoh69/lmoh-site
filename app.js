@@ -157,7 +157,7 @@ function applyMedia(m){
  if(heroes.length){var h=heroes[SEED%heroes.length];heroTheme(P);heroVideo(h[0],h[1])}
  if(current)watch(document.querySelector('.page.show'));
 }
-Promise.all([fetch('media.json',{cache:'no-cache'}).then(function(r){return r.json()}),fetch('films.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){var c=a[1]||{};Object.keys(c.labels||{}).forEach(function(k){CFG.labels[k]=c.labels[k]});CFG.proFilms=CFG.proFilms.concat(c.proFilms||[]);CFG.heroExclude=CFG.heroExclude.concat(c.hide||[],c.heroExclude||[]);applyMedia(a[0])}).catch(function(){});
+Promise.all([fetch('media.json',{cache:'no-cache'}).then(function(r){return r.json()}),fetch('films.json',{cache:'no-cache'}).then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){var c=a[1]||{};Object.keys(c.labels||{}).forEach(function(k){CFG.labels[k]=c.labels[k]});CFG.proFilms=CFG.proFilms.concat(c.proFilms||[]);CFG.heroExclude=CFG.heroExclude.concat(c.hide||[],c.heroExclude||[]);CFG.heroOnly=c.heroOnly||[];applyMedia(a[0])}).catch(function(){});
 
 /* --- Navigation --- */
 function onScroll(){var y=window.scrollY;hdr.classList.toggle('compact',y>40);document.body.classList.toggle('onhero',current==='/'&&y<hero.offsetHeight-90)}
