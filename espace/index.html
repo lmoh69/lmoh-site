@@ -98,6 +98,28 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
 .sizes{margin:16px 0 0;display:flex;flex-direction:column;gap:8px}.sz{margin:0!important;text-transform:none!important;letter-spacing:0!important;font-size:15px;color:var(--ink);font-weight:400;display:flex;align-items:center;border:1px solid var(--line);padding:12px 14px;gap:12px;cursor:pointer}.sz:has(input:checked){border-color:var(--ink)}.sz input{accent-color:#1a1918}
 .sz .d{flex:1;display:flex;flex-direction:column}.sz .d b{font-weight:500}.sz .d span{font-size:12.5px;color:var(--muted);text-transform:none;letter-spacing:0}.sz s{color:var(--muted);font-size:13px}.sz strong{font-family:var(--serif);font-weight:400;font-size:22px}
 .count{margin:14px 0 0;background:#fbf6ee;border-left:3px solid #b8925a;padding:10px 12px;font-size:14px}
+.mus{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;min-width:44px;height:44px;padding:0 14px;border-radius:22px;display:flex;align-items:center;gap:8px;font-family:inherit;border:1px solid rgba(26,25,24,.18);background:rgba(255,255,255,.92);color:#1a1918;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:.55}.mus em{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.mus.on em{display:none}.mus.on{padding:0;justify-content:center;width:44px;border-radius:50%;}.mus:not(.on){opacity:1;animation:muspulse 2.4s ease-in-out infinite}.mus.on{opacity:1;animation:muspulse 2.4s ease-in-out infinite}@keyframes muspulse{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){.mus.on{animation:none}}
+.sl{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;animation:phvid3 18s ease-in-out infinite}.sl i{position:absolute;inset:0;overflow:hidden}.sl i.on{z-index:2}.sl i.out{z-index:1}.sl b{position:absolute;inset:-6%;background-size:cover;background-position:center;animation:kb 5s ease-out forwards}
+.sl i.tFade{animation:tFade 1.4s ease forwards}.sl i.tZoom{animation:tZoom 1.4s cubic-bezier(.2,.7,.2,1) forwards}.sl i.tSlide{animation:tSlide 1.2s cubic-bezier(.2,.7,.2,1) forwards}.sl i.tIris{animation:tIris 1.5s ease-in-out forwards}.sl i.tBlur{animation:tBlur 1.5s ease forwards}.sl i.tRise{animation:tRise 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes tFade{from{opacity:0}to{opacity:1}}@keyframes tZoom{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:scale(1)}}@keyframes tSlide{from{opacity:.3;transform:translateX(100%)}to{opacity:1;transform:none}}@keyframes tIris{from{clip-path:circle(0% at 50% 45%)}to{clip-path:circle(80% at 50% 45%)}}@keyframes tBlur{from{opacity:0;filter:blur(14px) brightness(1.5)}to{opacity:1;filter:none}}@keyframes tRise{from{opacity:0;transform:translateY(18%) scale(1.06)}to{opacity:1;transform:none}}@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(var(--kx,0),var(--ky,0))}}
+@media (prefers-reduced-motion:reduce){.sl i,.sl b{animation:none!important}}
+.dpbtn{background:#1a1918}
+.dp{position:fixed;inset:0;z-index:45;background:#000;color:#fff;overflow:hidden}.dpst{position:absolute;inset:0}
+.dps{position:absolute;inset:0;opacity:0;animation:dpIn 1.6s ease forwards}.dps.gone{animation:dpOut 1.6s ease forwards}.dps.dim{transition:opacity 1.2s;opacity:.25!important}
+.dps .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+.dps .fg{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;animation:dpKb 6.8s ease-out forwards}
+.dps.dB .fg{animation-name:dpKb2}.dps.dC{animation-name:dpInZ}.dps.dD{animation-name:dpInB}.dps.dE .fg{animation-name:dpKb3}
+@keyframes dpIn{from{opacity:0}to{opacity:1}}@keyframes dpOut{from{opacity:1}to{opacity:0}}
+@keyframes dpInZ{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}@keyframes dpInB{from{opacity:0;filter:blur(16px)}to{opacity:1;filter:none}}
+@keyframes dpKb{from{transform:scale(1)}to{transform:scale(1.07)}}@keyframes dpKb2{from{transform:scale(1.08) translateY(1.5%)}to{transform:scale(1) translateY(0)}}@keyframes dpKb3{from{transform:scale(1.02) translateX(-1.5%)}to{transform:scale(1.08) translateX(1.5%)}}
+.dpt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;z-index:3;pointer-events:none}
+.dpt.in{animation:dpT 3.6s ease forwards}.dpt .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}.dpt b{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1.05;margin:10px 0 8px}.dpt .d{font-size:13px;letter-spacing:.12em;opacity:.8}
+@keyframes dpT{0%{opacity:0;transform:translateY(10px)}25%,75%{opacity:1;transform:none}100%{opacity:0}}
+.dpe{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:dpIn 1.2s ease}.dpe[hidden]{display:none}
+.dpe b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.15}.dpe p{max-width:320px;opacity:.85;margin:14px 0 22px;font-size:15px}.dpe .btn{background:#fff;color:#1a1918;min-width:240px}
+.dpx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:5;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;opacity:.8}
+.dpbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.15);z-index:5}.dpbar i{display:block;height:100%;width:0;background:#fff;transition:width 5s linear}
+@media (prefers-reduced-motion:reduce){.dps,.dps .fg,.dpt.in{animation-duration:.01s!important}}
 </style>
 </head>
 <body>
@@ -114,6 +136,13 @@ var HOOK_LIV='https://hook.eu1.make.com/9flwb01bnmb7co5w99d47vppaih5xnsl';
 var TV=[['60 × 40 cm','Pour un bureau, une chambre',99],['75 × 50 cm','Le plus choisi, au-dessus d’un buffet',149],['90 × 60 cm','Pour un salon, au-dessus d’un canapé',229]];
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function v(k){return D&&D[k]?String(D[k]):''}
+function BB(){return v('type')==='bebe'}
+var MUS='../maquette/musique/musique-emotion-bebe.mp3';
+function initMusic(){if(document.getElementById('mus'))return;var a=new Audio(MUS);a.loop=true;a.volume=.45;a.preload='auto';var b=document.createElement('button');b.id='mus';b.className='mus';b.setAttribute('aria-label','Couper la musique');b.innerHTML='<span>&#9835;</span><em>Mettre la musique</em>';document.body.appendChild(b);a.onerror=function(){b.remove()};var on=false,muted=false;
+  function start(){if(on||muted)return;var p=a.play();if(p&&p.then)p.then(function(){on=true;b.classList.add('on')}).catch(function(){});else{on=true;b.classList.add('on')}}
+  ['pointerdown','touchstart','touchend','click','keydown'].forEach(function(ev){window.addEventListener(ev,start,{passive:true,capture:true})});
+  window.lmohMusic=function(force){if(force)muted=false;start()};
+  b.onclick=function(e){e.stopPropagation();if(on){a.pause();on=false;muted=true;b.classList.remove('on');b.setAttribute('aria-label','Mettre la musique')}else{muted=false;start();b.setAttribute('aria-label','Couper la musique')}};start()}
 function insta(x){x=String(x||'').trim();if(!x)return '';x=x.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,'').replace(/[\/?#].*/,'').replace(/^@+/,'').replace(/\s+/g,'');return x?'@'+x:''}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},3200)}
 function post(p){return fetch(HOOK,{method:'POST',body:new URLSearchParams(p)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})}
@@ -136,7 +165,7 @@ function home(){
   var s=status(),dl=daysLeft(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
   var conf=v('verifie');try{if(localStorage.getItem('lmoh_conf_'+CODE))conf='oui'}catch(e){}
   var h='<header class="hero" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div>'+
-  '<div class="hero-txt"><span class="kick">Votre espace mariés</span><h1>'+names+'</h1><span class="sub">'+E(dateFr())+(v('reception')?' · '+E(v('reception')):'')+'</span></div></header>'+
+  '<div class="hero-txt"><span class="kick">'+(BB()?'Votre espace':'Votre espace mariés')+'</span><h1>'+names+'</h1><span class="sub">'+E(dateFr())+(v('reception')?' · '+E(v('reception')):'')+'</span></div></header>'+
   '<div class="cards">'+(dl!=null&&dl>=0?'<div class="card"><span class="big">'+(dl===0?'Jour J':'J–'+dl)+'</span><span class="small">'+(dl===0?'C’est aujourd’hui':'avant le grand jour')+'</span></div>':'')+
   '<div class="card" style="flex:1.4"><span class="small">Votre fiche est complète à</span><span class="bar"><i><b style="width:'+s.pct+'%"></b></i><strong>'+s.pct+'&nbsp;%</strong></span></div></div>';
   if(dl!=null&&dl>0&&dl<=75&&!conf){h+='<section class="alert"><h2>J–'+dl+' : tout est à jour ?</h2><p>Vérifiez le déroulé et vos prestataires. Lmoh se coordonne avec eux avant le jour J.</p><div class="row2b"><button class="btn sm" id="okBtn">Tout est à jour</button><a class="btn sm alt" href="#'+CODE+'/presta">Je modifie</a></div></section>'}
@@ -189,7 +218,7 @@ function payload(n){
 }
 function finOffre(){if(!LIV.fin)return null;var f=new Date(LIV.fin+'T23:59:59'),n=new Date();var j=Math.ceil((f-n)/864e5);return j>=0?{j:j,txt:f.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}:null}
 function filmView(){
-  var off=finOffre(),film=!!LIV.film,nph=PH().length,names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+  var off=finOffre(),film=!!LIV.film,nph=PH().length,names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));if(BB()&&v('bebe'))names=E(v('bebe'))+' · '+names;
   var h='<header class="hero fh" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div><div class="hero-txt"><span class="kick" style="color:#fff">'+names+'</span><h1>'+(film&&nph?'Votre film et vos photos sont prêts':film?'Votre film est prêt':'Vos photos sont prêtes')+'</h1></div></header>'+
   '<div class="fv">'+(past()?'':'<a class="fback" href="#'+CODE+'">← Retour à mon espace</a>');
   if(film){h+='<div class="player"><iframe src="'+E(LIV.film)+'" title="Votre film de mariage" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'+
@@ -202,14 +231,14 @@ function filmView(){
   h+='<div class="fsep"></div><section class="offer">'+(off?'<span class="badge">Offre de livraison · −15 %</span>':'')+
    '<h2>'+(film?'Gardez votre film au mur':'Vos photos, vivantes au mur')+'</h2>'+
    '<p>Votre plus belle photo, imprimée sur toile et encadrée. Approchez votre téléphone du petit repère au coin du cadre : '+(film?'votre film démarre':'un diaporama de vos plus belles photos démarre, en musique')+'. Sans application, sans QR code.</p>'+
-   wall()+
+   wall()+(!film&&nph?'<button class="btn dpbtn" id="dpGo" style="width:100%;margin-top:14px">&#9654;&#xFE0E;&nbsp; Voir le diaporama de votre tableau</button>':'')+
    '<div class="steps"><div><b>1</b>Vous choisissez la photo et la taille</div><div><b>2</b>Je prépare et teste votre tableau</div><div><b>3</b>Livré chez vous dans un coffret</div></div>'+
    '<div class="sizes" role="radiogroup" aria-label="Taille du tableau">'+TV.map(function(t,i){var p=off?Math.round(t[2]*0.85):t[2];return '<label class="sz"><input type="radio" name="tv" value="'+i+'" '+(i===1?'checked':'')+'><span class="d"><b>'+t[0]+'</b><span>'+t[1]+'</span></span>'+(off?'<s>'+t[2]+' €</s>':'')+'<strong>'+p+' €</strong></label>'}).join('')+'</div>'+
    (off?'<div class="count">−15 % jusqu’au <b>'+off.txt+'</b>'+(off.j>0?', encore <b>'+off.j+' jour'+(off.j>1?'s':'')+'</b>':', <b>dernier jour</b>')+'.</div>':'')+
    '<button class="btn" id="tvGo" style="width:100%;margin-top:14px">Je choisis ma photo</button>'+
    '<a class="btn alt" style="margin-top:10px" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#1a1918')+'Poser une question</a>'+
    '<p class="small" style="margin:10px 0 0">Cadre noir mat ou blanc inclus · livraison offerte en France · environ 2 semaines.</p></section></div>';
-  app.innerHTML=h;initHand();initShare();var ps=document.getElementById('pstrip');if(ps){ps.onclick=function(){location.hash='#'+CODE+'/photos'};ps.onkeydown=function(e){if(e.key==='Enter')ps.onclick()}}
+  app.innerHTML=h;initHand();initShare();var dg=document.getElementById('dpGo');if(dg)dg.onclick=function(){openDiapo()};var ps=document.getElementById('pstrip');if(ps){ps.onclick=function(){location.hash='#'+CODE+'/photos'};ps.onkeydown=function(e){if(e.key==='Enter')ps.onclick()}}
   document.getElementById('tvGo').onclick=function(){var c=document.querySelector('input[name=tv]:checked'),i=c?+c.value:1,t=TV[i],p=off?Math.round(t[2]*0.85):t[2];
     window.open('https://wa.me/33651287900?text='+encodeURIComponent('Bonjour Lmoh, nous aimerions commander le Tableau Vivant en '+t[0]+' ('+p+' €'+(off?', offre de livraison':'')+'). Pouvez-vous nous aider à choisir la photo ? Code espace : '+CODE),'_blank','noopener')};
 }
@@ -225,15 +254,47 @@ function placeHand(hd,o){var H=HANDS[o],q=H.q,s=hd.querySelector('.scr');hd.clas
 window.lmohClip=function(img){var hd=img.closest('.hd');if(hd)placeHand(hd,img.naturalWidth>=img.naturalHeight?'h':'v')};
 function wall(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
   var pid=LIV.tel||LIV.tab,poster=pid?'<div style="background-image:url(\''+dimg(pid,500)+'\')"></div>':'<div></div>';
-  var clip=LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onload="lmohClip(this)" onerror="this.remove()">':'';
+  var clip=LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onload="lmohClip(this)" onerror="this.remove()">':(PH().length?'<div class="sl" id="sl" aria-hidden="true"></div>':'');
   return '<div class="wall"><div class="frame">'+t+'</div><div class="hd" id="hd"><canvas aria-hidden="true"></canvas><div class="scr">'+poster+clip+'</div></div><small>Approche ton téléphone, et la magie opère.</small></div>'}
-function initHand(){var hd=document.getElementById('hd');if(hd&&!/\b[hv]\b/.test(hd.className))placeHand(hd,LIV.clip?'h':'v')}
+function initHand(){var hd=document.getElementById('hd');if(hd&&!/\b[hv]\b/.test(hd.className))placeHand(hd,LIV.clip?'h':'v');initSlides()}
+function openDiapo(){var pick=DIAPO();if(!pick.length)return;if(window.lmohMusic)window.lmohMusic(true);
+  var who=BB()&&v('bebe')?E(v('bebe')):E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+  var o=document.createElement('div');o.className='dp';o.setAttribute('role','dialog');o.setAttribute('aria-label','Diaporama');
+  o.innerHTML='<div class="dpst" id="dpst"></div><div class="dpt" id="dpt"><span class="k">'+(BB()?'Le diaporama de':'Le diaporama de')+'</span><b>'+who+'</b><span class="d">'+E(dateFr())+'</span></div><div class="dpe" id="dpe" hidden><b>Imaginez ce moment<br>sur votre mur.</b><p>Approchez votre téléphone du tableau : ce diaporama démarre, en musique.</p><button class="btn" id="dpOk">Je choisis ma photo</button><button class="link" id="dpRe" style="color:#fff">Revoir le diaporama</button></div><button class="dpx" id="dpx" aria-label="Fermer">×</button><div class="dpbar"><i id="dpbar"></i></div>';
+  document.body.appendChild(o);document.body.style.overflow='hidden';
+  var st=document.getElementById('dpst'),T=['dA','dB','dC','dD','dE'],k=0,tm=[],cur=null,DUR=5200;
+  pick.forEach(function(p){var im=new Image();im.src=dimg(p.id,1600)});
+  function clear(){tm.forEach(clearTimeout);tm=[]}
+  function close(){clear();o.remove();document.body.style.overflow=''}
+  function slide(){if(k>=pick.length){end();return}var p=pick[k],t=T[k%T.length];k++;
+    var s=document.createElement('div');s.className='dps '+t;var u=dimg(p.id,1600);
+    s.innerHTML='<div class="bg" style="background-image:url(\''+u+'\')"></div><div class="fg" style="background-image:url(\''+u+'\')"></div>';
+    st.appendChild(s);if(cur){var c=cur;c.classList.add('gone');tm.push(setTimeout(function(){c.remove()},1800))}cur=s;
+    document.getElementById('dpbar').style.width=(k/pick.length*100)+'%';tm.push(setTimeout(slide,DUR))}
+  function end(){var e=document.getElementById('dpe');e.hidden=false;if(cur)cur.classList.add('dim')}
+  function play(){clear();k=0;st.innerHTML='';cur=null;document.getElementById('dpe').hidden=true;var t=document.getElementById('dpt');t.classList.remove('out');t.classList.add('in');
+    tm.push(setTimeout(function(){t.classList.add('out');slide()},3600))}
+  document.getElementById('dpx').onclick=close;document.getElementById('dpRe').onclick=play;
+  document.getElementById('dpOk').onclick=function(){close();var z=document.querySelector('.sizes');if(z)z.scrollIntoView({behavior:'smooth',block:'center'})};
+  document.addEventListener('keydown',function f(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',f)}});
+  play()}
+function DIAPO(){if(D&&Array.isArray(D.diapo)&&D.diapo.length)return D.diapo.map(function(id){return {id:id}});var L=PH(),por=L.filter(function(p){return prat(p)<0.95}),src=por.length>=6?por:L,n=Math.min(14,src.length),st=src.length/n,pick=[];for(var i=0;i<n;i++)pick.push(src[Math.floor(i*st)]);return pick}
+function initSlides(){var sl=document.getElementById('sl');if(!sl)return;var pick=DIAPO();
+  var T=['tFade','tZoom','tSlide','tIris','tBlur','tRise'],cur=null,k=0,last='';
+  pick.forEach(function(p){var im=new Image();im.src=dimg(p.id,700)});
+  function next(){if(!document.body.contains(sl)){clearInterval(sl._t);return}var p=pick[k%pick.length];k++;
+    var t;do{t=T[Math.floor(Math.random()*T.length)]}while(t===last&&T.length>1);last=t;
+    var el=document.createElement('i'),b=document.createElement('b');b.style.backgroundImage='url(\''+dimg(p.id,700)+'\')';
+    b.style.setProperty('--kx',(Math.random()*8-4).toFixed(1)+'%');b.style.setProperty('--ky',(Math.random()*8-4).toFixed(1)+'%');
+    el.appendChild(b);el.className='on '+t;sl.appendChild(el);
+    if(cur){var o=cur;o.className='out';setTimeout(function(){o.remove()},1500)}cur=el}
+  next();clearInterval(sl._t);sl._t=setInterval(next,3800)}
 function PH(){return Array.isArray(LIV.photos)?LIV.photos:[]}
 function prat(p){var m=p.imageMediaMetadata||{};return m.width&&m.height?m.width/m.height:1.5}
 function pdl(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download'}
 function photoStrip(){var L=PH();if(!L.length)return '';var n=Math.min(24,L.length),st=L.length/n,pick=[];for(var i=0;i<n;i++)pick.push(L[Math.floor(i*st)]);
   var im=pick.map(function(p){return '<img src="'+dimg(p.id,500)+'" alt="" loading="lazy" style="aspect-ratio:'+prat(p).toFixed(3)+'">'}).join('');
-  return '<section class="psec"><h2>Vos photos</h2><p>'+L.length+' photos de votre mariage. Touchez la bande pour ouvrir l’album : vous pouvez les voir en grand et les télécharger une par une ou toutes ensemble.</p>'+
+  return '<section class="psec"><h2>Vos photos</h2><p>'+L.length+' '+(BB()?'photos du shooting et de la cérémonie'+(v('bebe')?' de '+E(v('bebe')):''):'photos de votre mariage')+'. Touchez la bande pour ouvrir l’album : vous pouvez les voir en grand et les télécharger une par une ou toutes ensemble.</p>'+
   '<div class="pstrip" id="pstrip" role="link" tabindex="0" aria-label="Ouvrir l’album photo"><div class="ptrack">'+im+im+'</div></div>'+
   '<a class="btn" style="margin-top:14px" href="#'+CODE+'/photos">Ouvrir l’album</a></section>'}
 function albumView(){var L=PH(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
@@ -267,7 +328,7 @@ function makeFlyer(done){var W=1080,H=1350,cv=document.createElement('canvas');c
     x.font='400 30px Jost, Arial, sans-serif';x.fillText(dateFr().toUpperCase().split('').join(String.fromCharCode(8202)),W/2,ph-36);
     x.fillStyle='#1a1918';x.textAlign='left';x.font='italic 400 46px "Bodoni Moda", Georgia, serif';
     var q=document.createElement('canvas');qrDraw(q,shareUrl(),400);var qs=400,qx=W-90-qs,qy=ph+(H-ph-qs)/2;x.fillStyle='#fff';x.fillRect(qx-14,qy-14,qs+28,qs+28);x.drawImage(q,qx,qy,qs,qs);
-    x.fillStyle='#1a1918';var tx=90,ty=ph+130;(f&&nph?['Notre film','et nos photos','de mariage']:f?['Notre film','de mariage']:['Nos photos','de mariage']).forEach(function(l){x.fillText(l,tx,ty);ty+=58});
+    x.fillStyle='#1a1918';var tx=90,ty=ph+130;(f&&nph?['Notre film','et nos photos','de mariage']:f?['Notre film','de mariage']:(BB()?['Les photos','de '+(v('bebe')||'notre bébé')]:['Nos photos','de mariage'])).forEach(function(l){x.fillText(l,tx,ty);ty+=58});
     x.font='400 30px Jost, Arial, sans-serif';x.fillStyle='#6b665f';ty+=30;x.fillText('Scannez le QR code',tx,ty);x.fillText('avec votre téléphone',tx,ty+42);
     x.font='600 22px Jost, Arial, sans-serif';x.fillStyle='#1a1918';x.fillText('LMOH PHOTOGRAPHY',tx,H-70);
     cv.toBlob(function(b){done(b)},'image/jpeg',.92)}
@@ -277,14 +338,14 @@ function initShare(){var cv=document.getElementById('qr');if(!cv)return;loadQR(f
   document.getElementById('copyBtn').onclick=function(){var u=shareUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Lien copié.')},function(){prompt('Copiez ce lien :',u)})};
   var b=document.getElementById('flyerBtn');b.onclick=function(){b.disabled=true;b.textContent='Préparation…';loadQR(function(){makeFlyer(function(blob){b.disabled=false;b.textContent='Télécharger le flyer à partager';if(!blob){toast('Le flyer n’a pas pu être créé.');return}
     var name='flyer-'+(first(v('nom1'))+'-'+first(v('nom2'))).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g,'')+'.jpg',file;try{file=new File([blob],name,{type:'image/jpeg'})}catch(e){}
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Notre mariage'}).catch(function(){})}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:BB()?'Nos photos':'Notre mariage'}).catch(function(){})}
     else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}})})}}
 function wallOld(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
   var pid=LIV.tel||LIV.tab,poster=pid?dimg(pid,500):'';
   var p=(poster?'<div class="own" style="background-image:url(\''+poster+'\')"></div>':'<div></div>')+(LIV.clip?'<img src="https://lh3.googleusercontent.com/d/'+encodeURIComponent(LIV.clip)+'=s0-rw" alt="" onload="var h=this.closest(\'.hd\');if(h&&this.naturalWidth>this.naturalHeight)h.classList.add(\'hz\')" onerror="this.remove()">':'');
   return '<div class="wall"><div class="frame">'+t+'</div><div class="hd"><svg class="hand bk" viewBox="0 0 150 160" aria-hidden="true"><g fill="#dcaa88" stroke="#b8846a" stroke-width="1"><path d="M34 14 C60 4 96 2 112 22 C122 36 124 60 128 84 L146 160 L46 160 C38 128 30 96 28 60 Z"/><rect x="7" y="8" width="26" height="15" rx="7.5"/><rect x="5" y="26" width="28" height="15" rx="7.5"/><rect x="7" y="44" width="26" height="15" rx="7.5"/><rect x="11" y="62" width="22" height="14" rx="7"/></g></svg><div class="ph">'+p+'</div><svg class="hand fr" viewBox="0 0 150 160" aria-hidden="true"><path d="M118 104 C104 84 92 64 84 46" fill="none" stroke="#b8846a" stroke-width="18" stroke-linecap="round"/><path d="M118 104 C104 84 92 64 84 46" fill="none" stroke="#e2b394" stroke-width="16" stroke-linecap="round"/></svg></div><small>Approche ton téléphone, et la magie opère.</small></div>'}
 function past(){var d=daysLeft();return d!=null&&d<0}
-function waitView(){app.innerHTML='<header class="hero fh" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div><div class="hero-txt"><span class="kick" style="color:#fff">'+E(first(v('nom1')))+' &amp; '+E(first(v('nom2')))+'</span><h1>Votre film arrive bientôt</h1></div></header><div class="fv"><p class="intro" style="margin:8px 0 18px">Je termine les derniers détails. Vous recevrez un SMS dès que votre film sera prêt, ici même.</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#fff')+'Une question ? Écrire à Lmoh</a></div>'}
+function waitView(){app.innerHTML='<header class="hero fh" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div><div class="hero-txt"><span class="kick" style="color:#fff">'+E(first(v('nom1')))+' &amp; '+E(first(v('nom2')))+'</span><h1>'+(BB()?'Vos photos arrivent bientôt':'Votre film arrive bientôt')+'</h1></div></header><div class="fv"><p class="intro" style="margin:8px 0 18px">'+(BB()?'Je termine la sélection et les retouches des photos du shooting et de la cérémonie. Vous recevrez un SMS dès qu’elles seront prêtes, ici même.':'Je termine les derniers détails. Vous recevrez un SMS dès que votre film sera prêt, ici même.')+'</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#fff')+'Une question ? Écrire à Lmoh</a></div>'}
 function show(view){
   if(view==='photos'&&PH().length){albumView();window.scrollTo(0,0);return}
   if(past()){if(LIV.film||LIV.galerie||PH().length)filmView();else waitView();window.scrollTo(0,0);return}
@@ -306,7 +367,7 @@ function start(){
   if(!c){try{c=localStorage.getItem(KEY)||''}catch(e){}if(c)history.replaceState(null,'','#'+c)}
   if(!c){fail();return}
   CODE=c;
-  post({action:'load',code:c}).then(function(t){var d=JSON.parse(t);if(!d||!d.nom1)throw new Error('vide');D=d;try{localStorage.setItem(KEY,c)}catch(e){}return fetch(HOOK_LIV,{method:'POST',body:new URLSearchParams({code:c})}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(l){LIV=l||{};window.removeEventListener('hashchange',route);window.addEventListener('hashchange',route);route()})}).catch(fail);
+  post({action:'load',code:c}).then(function(t){var d=JSON.parse(t);if(!d||!d.nom1)throw new Error('vide');D=d;if(BB()){WA='https://wa.me/33651287900?text='+encodeURIComponent('Bonjour Lmoh, j’ai une question sur nos photos : ');initMusic()}try{localStorage.setItem(KEY,c)}catch(e){}return fetch(HOOK_LIV,{method:'POST',body:new URLSearchParams({code:c})}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(l){LIV=l||{};window.removeEventListener('hashchange',route);window.addEventListener('hashchange',route);route()})}).catch(fail);
 }
 start();
 })();
