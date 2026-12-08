@@ -361,6 +361,7 @@ function show(view){
   });
 }
 function route(){var h=decodeURIComponent(location.hash.replace(/^#/,'')).split('/');if(h[0]!==CODE)return start();show(h[1]||'')}
+function oops(){app.innerHTML='<div class="center"><span class="kick muted">LMOH Photography</span><h1>Petit souci technique</h1><p class="muted">Réessayez dans quelques minutes.</p><button class="btn" onclick="location.reload()">Réessayer</button><a class="link" href="'+WA+'" target="_blank" rel="noopener">Écrire à Lmoh</a></div>'}
 function fail(){app.innerHTML='<div class="center"><span class="kick muted">LMOH Photography</span><h1>Ce lien ne fonctionne pas</h1><p class="muted">Vérifiez que vous avez bien ouvert le lien reçu par SMS, ou écrivez-moi : je vous renvoie votre accès.</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#fff')+'Écrire à Lmoh</a></div>'}
 function start(){
   var c=decodeURIComponent(location.hash.replace(/^#/,'')).split('/')[0].replace(/[^a-z0-9]/gi,'');
