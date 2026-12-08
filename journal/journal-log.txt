@@ -30,3 +30,5 @@ publie : shooting-produit-e-commerce-fond-blanc-ou-mise-en-scene
 publie : photo-de-mariage-en-noir-et-blanc
 2026-12-04
 publie : photographe-inauguration-lyon-lancement-produit
+2026-12-08
+publie : photographe-evenement-prive-lyon
