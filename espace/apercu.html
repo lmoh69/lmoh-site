@@ -364,13 +364,14 @@ function show(view){
   });
 }
 function route(){var h=decodeURIComponent(location.hash.replace(/^#/,'')).split('/');if(h[0]!==CODE)return start();show(h[1]||'')}
+function oops(){app.innerHTML='<div class="center"><span class="kick muted">LMOH Photography</span><h1>Petit souci technique</h1><p class="muted">Réessayez dans quelques minutes.</p><button class="btn" onclick="location.reload()">Réessayer</button><a class="link" href="'+WA+'" target="_blank" rel="noopener">Écrire à Lmoh</a></div>'}
 function fail(){app.innerHTML='<div class="center"><span class="kick muted">LMOH Photography</span><h1>Ce lien ne fonctionne pas</h1><p class="muted">Vérifiez que vous avez bien ouvert le lien reçu par SMS, ou écrivez-moi : je vous renvoie votre accès.</p><a class="btn" href="'+WA+'" target="_blank" rel="noopener">'+waIcon('#fff')+'Écrire à Lmoh</a></div>'}
 function start(){
   var c=decodeURIComponent(location.hash.replace(/^#/,'')).split('/')[0].replace(/[^a-z0-9]/gi,'');
   if(!c){try{c=localStorage.getItem(KEY)||''}catch(e){}if(c)history.replaceState(null,'','#'+c)}
   if(!c){fail();return}
   CODE=c;
-  post({action:'load',code:c}).then(function(t){var d=JSON.parse(t);if(!d||!d.nom1)throw new Error('vide');D=d;if(BB()){WA='https://wa.me/33651287900?text='+encodeURIComponent('Bonjour Lmoh, j’ai une question sur nos photos : ');initMusic()}try{localStorage.setItem(KEY,c)}catch(e){}return fetch(HOOK_LIV,{method:'POST',body:new URLSearchParams({code:c})}).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(l){LIV=l||{};window.removeEventListener('hashchange',route);window.addEventListener('hashchange',route);route()})}).catch(fail);
+  post({action:'load',code:c}).then(function(t){var d=JSON.parse(t);if(!d||!d.nom1)throw new Error('vide');D=d;if(BB()){WA='https://wa.me/33651287900?text='+encodeURIComponent('Bonjour Lmoh, j’ai une question sur nos photos : ');initMusic()}try{localStorage.setItem(KEY,c)}catch(e){}return fetch(HOOK_LIV,{method:'POST',body:new URLSearchParams({code:c})}).then(function(r){if(!r.ok)throw new Error('liv');return r.json()}).then(function(l){LIV=l||{};start.n=0;window.removeEventListener('hashchange',route);window.addEventListener('hashchange',route);route()})}).catch(function(e){if(e&&e.message==='vide'){fail();return}var n=(start.n||0)+1;start.n=n;if(n<4){setTimeout(start,n*3000);return}oops()});
 }
 start();
 })();
