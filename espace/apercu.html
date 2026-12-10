@@ -150,6 +150,10 @@ function insta(x){x=String(x||'').trim();if(!x)return '';x=x.replace(/^(https?:\
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},3200)}
 function post(p){return fetch(HOOK,{method:'POST',body:new URLSearchParams(p)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()})}
 function first(n){return String(n||'').trim().split(/\s+/)[0]||''}
+function NAMESTXT(){var a=first(v('nom1')),b=first(v('nom2'));if(b)return a+' & '+b;return BB()&&v('bebe')?'Bébé '+v('bebe'):String(v('nom1')).trim()}
+function NAMES(){return E(NAMESTXT())}
+function VERT(){return !!(D&&D.vertical)}
+function VIDS(){return D&&Array.isArray(D.videos)?D.videos.filter(function(x){return x&&x.id}):[]}
 function prestaMap(){var m={};(D.prestataires||[]).forEach(function(p){m[p.k||p.type]=p});return m}
 function prestaCount(){return (D.prestataires||[]).filter(function(p){return p.nom||p.tel||p.instagram}).length}
 function daysLeft(){if(!v('date'))return null;var d=new Date(v('date')+'T12:00:00'),n=new Date();n.setHours(12,0,0,0);return Math.round((d-n)/864e5)}
