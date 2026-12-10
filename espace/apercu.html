@@ -266,7 +266,7 @@ function wall(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+
   return '<div class="wall'+(VERT()?' vt':'')+'"><div class="frame">'+t+'</div><div class="hd" id="hd"><canvas aria-hidden="true"></canvas><div class="scr">'+poster+clip+'</div></div><small>Approche ton téléphone, et la magie opère.</small></div>'}
 function initHand(){var hd=document.getElementById('hd');if(hd&&!/\b[hv]\b/.test(hd.className))placeHand(hd,LIV.clip?'h':'v');initSlides()}
 function openDiapo(){var pick=DIAPO();if(!pick.length)return;if(window.lmohMusic)window.lmohMusic(true);
-  var who=BB()&&v('bebe')?E(v('bebe')):E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+  var who=BB()&&v('bebe')?E(v('bebe')):NAMES();
   var o=document.createElement('div');o.className='dp';o.setAttribute('role','dialog');o.setAttribute('aria-label','Diaporama');
   o.innerHTML='<div class="dpst" id="dpst"></div><div class="dpt" id="dpt"><span class="k">'+(BB()?'Le diaporama de':'Le diaporama de')+'</span><b>'+who+'</b><span class="d">'+E(dateFr())+'</span></div><div class="dpe" id="dpe" hidden><b>Imaginez ce moment<br>sur votre mur.</b><p>Approchez votre téléphone du tableau : ce diaporama démarre, en musique.</p><button class="btn" id="dpOk">Je choisis ma photo</button><button class="link" id="dpRe" style="color:#fff">Revoir le diaporama</button></div><button class="dpx" id="dpx" aria-label="Fermer">×</button><div class="dpbar"><i id="dpbar"></i></div>';
   document.body.appendChild(o);document.body.style.overflow='hidden';
