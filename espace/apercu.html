@@ -305,7 +305,7 @@ function photoStrip(){var L=PH();if(!L.length)return '';var n=Math.min(24,L.leng
   return '<section class="psec"><h2>Vos photos</h2><p>'+L.length+' '+(BB()?'photos du shooting et de la cérémonie'+(v('bebe')?' de '+E(v('bebe')):''):'photos de votre mariage')+'. Touchez la bande pour ouvrir l’album : vous pouvez les voir en grand et les télécharger une par une ou toutes ensemble.</p>'+
   '<div class="pstrip" id="pstrip" role="link" tabindex="0" aria-label="Ouvrir l’album photo"><div class="ptrack">'+im+im+'</div></div>'+
   '<a class="btn" style="margin-top:14px" href="#'+CODE+'/photos">Ouvrir l’album</a></section>'}
-function albumView(){var L=PH(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+function albumView(){var L=PH(),names=NAMES();
   var h='<div class="alb"><div class="albh"><a class="back" href="#'+CODE+'/film" aria-label="Retour"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1918" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></a><span class="t"><b>'+names+'</b><span>'+L.length+' photos</span></span>'+
   (LIV.dossier?'<a class="btn" href="https://drive.google.com/drive/folders/'+encodeURIComponent(LIV.dossier)+'" target="_blank" rel="noopener">Tout télécharger</a>':'')+'</div><div class="grid" id="grid">'+
   L.map(function(p,i){var r=prat(p);return '<a href="#" data-i="'+i+'" style="flex:'+r.toFixed(3)+' 1 '+Math.round(r*95)+'px"><i style="padding-bottom:'+(100/r).toFixed(2)+'%"></i><img src="'+dimg(p.id,500)+'" alt="Photo '+(i+1)+'" loading="lazy"></a>'}).join('')+
