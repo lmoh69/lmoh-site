@@ -169,7 +169,7 @@ function waIcon(c){return '<svg aria-hidden="true" width="18" height="18" viewBo
 function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
 
 function home(){
-  var s=status(),dl=daysLeft(),names=E(first(v('nom1')))+' &amp; '+E(first(v('nom2')));
+  var s=status(),dl=daysLeft(),names=NAMES();
   var conf=v('verifie');try{if(localStorage.getItem('lmoh_conf_'+CODE))conf='oui'}catch(e){}
   var h='<header class="hero" style="'+heroBg()+'"><div class="logo"><b>P</b><span><strong>LMOH</strong>PHOTOGRAPHY</span></div>'+
   '<div class="hero-txt"><span class="kick">'+(BB()?'Votre espace':'Votre espace mariés')+'</span><h1>'+names+'</h1><span class="sub">'+E(dateFr())+(v('reception')?' · '+E(v('reception')):'')+'</span></div></header>'+
