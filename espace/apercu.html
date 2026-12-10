@@ -189,7 +189,7 @@ function home(){
   var io=document.getElementById('instOk');if(io)io.onclick=function(){try{localStorage.setItem('lmoh_install_ok','1')}catch(e){}io.parentNode.remove()};
 }
 function item(id,t,st){return '<a href="#'+CODE+'/'+id+'"><span class="t"><span class="n">'+t+'</span>'+st+'</span>'+chev()+'</a>'}
-function top(t,intro){return '<div class="top"><a class="back" href="#'+CODE+'" aria-label="Retour à l’accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1918" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></a><span class="kick">'+E(first(v('nom1')))+' &amp; '+E(first(v('nom2')))+'</span></div><div class="view"><h1>'+t+'</h1>'+(intro?'<p class="intro">'+intro+'</p>':'')}
+function top(t,intro){return '<div class="top"><a class="back" href="#'+CODE+'" aria-label="Retour à l’accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1918" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg></a><span class="kick">'+NAMES()+'</span></div><div class="view"><h1>'+t+'</h1>'+(intro?'<p class="intro">'+intro+'</p>':'')}
 function inp(k,l,type,extra){return '<label for="f_'+k+'">'+l+'</label><input id="f_'+k+'" name="'+k+'" type="'+(type||'text')+'" value="'+E(v(k))+'" '+(extra||'')+'>'}
 function area(k,l,rows,ph){return '<label for="f_'+k+'">'+l+'</label><textarea id="f_'+k+'" name="'+k+'" rows="'+(rows||4)+'" placeholder="'+E(ph||'')+'">'+E(v(k))+'</textarea>'}
 function chk(k,t){return '<label class="check"><input type="checkbox" name="'+k+'" '+(v(k)==='oui'?'checked':'')+'><span>'+t+'</span></label>'}
