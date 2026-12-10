@@ -332,7 +332,7 @@ function makeFlyer(done){var W=1080,H=1350,cv=document.createElement('canvas');c
     var ph=780;if(img){var r=Math.max(W/img.width,ph/img.height),iw=img.width*r,ih=img.height*r,pos=String(LIV.couvpos||'50% 35%').split(' '),px=parseFloat(pos[0])/100||.5,py=parseFloat(pos[1])/100||.35;x.drawImage(img,(W-iw)*px,(ph-ih)*py,iw,ih)}
     var g=x.createLinearGradient(0,ph-260,0,ph);g.addColorStop(0,'rgba(26,25,24,0)');g.addColorStop(1,'rgba(26,25,24,.85)');x.fillStyle=g;x.fillRect(0,0,W,ph);
     x.fillStyle='#f5f1ea';x.fillRect(0,ph,W,H-ph);
-    x.textAlign='center';x.fillStyle='#fff';x.font='400 84px "Bodoni Moda", Georgia, serif';x.fillText(n1+' & '+n2,W/2,ph-90);
+    x.textAlign='center';x.fillStyle='#fff';x.font='400 84px "Bodoni Moda", Georgia, serif';x.fillText(NAMESTXT(),W/2,ph-90);
     x.font='400 30px Jost, Arial, sans-serif';x.fillText(dateFr().toUpperCase().split('').join(String.fromCharCode(8202)),W/2,ph-36);
     x.fillStyle='#1a1918';x.textAlign='left';x.font='italic 400 46px "Bodoni Moda", Georgia, serif';
     var q=document.createElement('canvas');qrDraw(q,shareUrl(),400);var qs=400,qx=W-90-qs,qy=ph+(H-ph-qs)/2;x.fillStyle='#fff';x.fillRect(qx-14,qy-14,qs+28,qs+28);x.drawImage(q,qx,qy,qs,qs);
