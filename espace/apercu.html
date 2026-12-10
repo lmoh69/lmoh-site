@@ -345,7 +345,7 @@ function makeFlyer(done){var W=1080,H=1350,cv=document.createElement('canvas');c
 function initShare(){var cv=document.getElementById('qr');if(!cv)return;loadQR(function(){qrDraw(cv,shareUrl(),400)});
   document.getElementById('copyBtn').onclick=function(){var u=shareUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Lien copié.')},function(){prompt('Copiez ce lien :',u)})};
   var b=document.getElementById('flyerBtn');b.onclick=function(){b.disabled=true;b.textContent='Préparation…';loadQR(function(){makeFlyer(function(blob){b.disabled=false;b.textContent='Télécharger le flyer à partager';if(!blob){toast('Le flyer n’a pas pu être créé.');return}
-    var name='flyer-'+(first(v('nom1'))+'-'+first(v('nom2'))).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g,'')+'.jpg',file;try{file=new File([blob],name,{type:'image/jpeg'})}catch(e){}
+    var name='flyer-'+NAMESTXT().replace(/ & /g,'-').toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g,'')+'.jpg',file;try{file=new File([blob],name,{type:'image/jpeg'})}catch(e){}
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:BB()?'Nos photos':'Notre mariage'}).catch(function(){})}
     else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}})})}}
 function wallOld(){var t=LIV.tab?'<div class="own" style="background-image:url(\''+dimg(LIV.tab,1200)+'\')"></div>':'<div></div>';
