@@ -32,3 +32,5 @@ publie : photo-de-mariage-en-noir-et-blanc
 publie : photographe-inauguration-lyon-lancement-produit
 2026-12-08
 publie : photographe-evenement-prive-lyon
+2026-12-11
+publie : portrait-corporate-lyon-reussir-photos-linkedin-equipe
