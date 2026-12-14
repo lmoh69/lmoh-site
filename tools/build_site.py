@@ -105,7 +105,7 @@ L = {'fr': {'by': 'Écrit par Mohamed Djirad (Lmoh), photographe et vidéaste de
             'journal': 'Journal', 'read': 'Lire l’article', 'jt': 'Journal : conseils de photographe vidéaste à Lyon | LMOH',
             'jd': 'Conseils et retours d’expérience d’un photographe et vidéaste professionnel à Lyon : mariage, événements, entreprise, shooting produit.',
             'jh': 'Journal', 'jl': 'Conseils, coulisses et retours d’expérience pour préparer votre mariage, votre événement ou votre shooting.'},
-     'en': {'film': 'Watch the film, sound on', 'faq': 'Frequently asked questions', 'related': 'Read next', 'contact': 'Let’s talk about your project', 'home': 'Home',
+     'en': {'by': 'Written by Mohamed Djirad (Lmoh), wedding and event photographer and videographer based near Lyon, France, from what he sees on the ground.', 'byl': 'About me', 'film': 'Watch the film, sound on', 'faq': 'Frequently asked questions', 'related': 'Read next', 'contact': 'Let’s talk about your project', 'home': 'Home',
             'journal': 'Journal', 'read': 'Read the article', 'jt': 'Journal: advice from a wedding and event photographer in Lyon, France | LMOH',
             'jd': 'Advice from a professional photographer and videographer in Lyon, France: weddings in France, events, corporate and product photography.',
             'jh': 'Journal', 'jl': 'Advice and behind-the-scenes stories to help you plan your wedding, event or shoot in France.'}}
