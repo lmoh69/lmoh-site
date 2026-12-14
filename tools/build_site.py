@@ -101,7 +101,7 @@ def write(p, s):
     os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, 'w', encoding='utf-8').write(s)
 
-L = {'fr': {'film': 'Regarder le film, avec le son', 'faq': 'Questions fréquentes', 'related': 'À lire aussi', 'contact': 'Parlons de votre projet', 'home': 'Accueil',
+L = {'fr': {'by': 'Écrit par Mohamed Djirad (Lmoh), photographe et vidéaste de mariages et d’événements près de Lyon, à partir de ce qu’il vit sur le terrain.', 'byl': 'Qui suis-je ?', 'film': 'Regarder le film, avec le son', 'faq': 'Questions fréquentes', 'related': 'À lire aussi', 'contact': 'Parlons de votre projet', 'home': 'Accueil',
             'journal': 'Journal', 'read': 'Lire l’article', 'jt': 'Journal : conseils de photographe vidéaste à Lyon | LMOH',
             'jd': 'Conseils et retours d’expérience d’un photographe et vidéaste professionnel à Lyon : mariage, événements, entreprise, shooting produit.',
             'jh': 'Journal', 'jl': 'Conseils, coulisses et retours d’expérience pour préparer votre mariage, votre événement ou votre shooting.'},
