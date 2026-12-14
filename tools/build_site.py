@@ -164,8 +164,8 @@ for a in D['articles']:
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "BlogPosting", "headline": x['h1'], "description": x['description'], "inLanguage": lang,
              "image": f'{B}/photos/{x["cover"]}.jpg', "mainEntityOfPage": B + path,
-             "datePublished": a.get('publish', D['updated']), "dateModified": a.get('publish', D['updated']),
-             "author": {"@type": "Person", "name": "Lmoh", "url": B + "/"}, "publisher": {"@id": B + "/#business"}},
+             "datePublished": a.get('publish', D['updated']), "dateModified": a.get('reviewed', a.get('publish', D['updated'])),
+             "author": {"@type": "Person", "name": "Mohamed Djirad", "alternateName": "Lmoh", "jobTitle": "Photographe et vidéaste de mariage", "url": B + "/#/about", "worksFor": {"@id": B + "/#business"}}, "publisher": {"@id": B + "/#business"}},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['q'], "acceptedAnswer": {"@type": "Answer", "text": q['a']}} for q in x['faq']]},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": t['home'], "item": B + ('/' if lang == 'fr' else '/en/')},
