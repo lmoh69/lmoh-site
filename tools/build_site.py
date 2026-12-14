@@ -156,6 +156,7 @@ for a in D['articles']:
                 f'<span class="kicker">{E(x["kicker"])}</span><h1>{E(x["h1"])}</h1><p class="lead">{E(x["lead"])}</p>'
                 f'<figure class="jcover">{img(R, x["cover"], x["cover_alt"], eager=True)}</figure>'
                 f'<div class="jbody">{secs}<h2>{t["faq"]}</h2><div class="faq">{faq}</div></div>'
+                f'<p class="jauthor" style="margin:2.2rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(0,0,0,.1);font-size:.92rem;color:#5c5852">{t["by"]} <a href="{R}{"#/about" if lang == "fr" else "en/#about"}">{t["byl"]}</a></p>'
                 f'<div class="jcta"><p>{E(x["cta"])}</p><a class="btn" href="{contact}">{t["contact"]}</a></div>'
                 f'<aside class="jrel"><span class="kicker">{t["related"]}</span>'
                 f'<a href="{R + jpath(lang, rx["slug"]).lstrip("/")}"><div class="img">{img(R, rx["cover"], rx["cover_alt"])}</div><h3>{E(rx["h1"])}</h3></a></aside>'
