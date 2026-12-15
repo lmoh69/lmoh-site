@@ -31,7 +31,11 @@ TEXTES = {
     'grossesse': ('Grossesse et naissance : des images douces et naturelles pour garder ces premiers instants.', '#/naissance'),
 }
 media = json.load(open('media.json', encoding='utf-8'))
-pool = {c: sorted(p[0][len('photos/'):-4] for p in media['photos'].get(c, [])) for c in TEXTES}
+try:
+    HIDE = set(json.load(open('films.json', encoding='utf-8')).get('photoHide', []))
+except Exception:
+    HIDE = set()
+pool = {c: sorted(x for x in (p[0][len('photos/'):-4] for p in media['photos'].get(c, [])) if x not in HIDE) for c in TEXTES}
 rot = []
 for i in range(max(len(v) for v in pool.values())):
     for c, (texte, page) in TEXTES.items():
