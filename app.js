@@ -83,7 +83,9 @@ if(!reduce)timer=setInterval(function(){slides[si].classList.remove('on');si=(si
 var T0=Date.now(),INTRO=11000;
 var THEMES=[['nb','Noir et blanc'],['details','Les détails'],['couple','Couples'],['mariage2','Au bord du lac'],['chateau','Château'],['soiree','La soirée'],['cannes','Sur la Côte'],['mariage','Le grand jour']];
 function heroTheme(P){
- var th=THEMES[SEED%THEMES.length],pool=(P[th[0]]||[]).slice();if(pool.length<4)return;
+ var th=THEMES[SEED%THEMES.length],pool=(P[th[0]]||[]).slice(),best=(CFG.heroPhotos||{})[th[0]];
+ if(best&&best.length){var bp=pool.filter(function(it){return best.indexOf(it[0].split('/').pop().replace('.jpg',''))>-1});if(bp.length>=4)pool=bp}
+ if(pool.length<4)return;
  var land=innerWidth>=innerHeight,fit=pool.filter(function(it){return land?it[1]>=it[2]*1.2:it[2]>it[1]*1.1});
  var pick=shuffle(fit.length>=4?fit:pool,41).slice(0,5);
  var box=document.getElementById('slides');if(!box)return;
