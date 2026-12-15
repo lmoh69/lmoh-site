@@ -35,6 +35,11 @@
     "natacha-reel": "Contre-jour"
   },
   "onlyOrder": true,
+  "heroPhotos": {
+    "mariage2": ["n01", "n02", "n14", "n22", "n24", "n25", "n26", "n03", "n04", "n11", "n27"],
+    "chateau": ["h03", "h04", "h06", "h12", "h13", "h15", "h07", "h08", "h09", "h11", "h14"],
+    "cannes": ["c01", "c02", "c04", "c09", "c13", "c14", "c06", "c07", "c10", "c11", "c12"]
+  },
   "photoHide": [
     "mariage2/n06",
     "mariage2/n07",
