@@ -35,6 +35,20 @@
     "natacha-reel": "Contre-jour"
   },
   "onlyOrder": true,
+  "photoHide": [
+    "mariage2/n06",
+    "mariage2/n07",
+    "mariage2/n08",
+    "mariage2/n09",
+    "mariage2/n10",
+    "mariage2/n16",
+    "mariage/m18",
+    "details/p1351882",
+    "details/p1256506",
+    "details/p1256511",
+    "details/p1256512",
+    "details/p1631840"
+  ],
   "proFilms": [
     "teaser-black"
   ],
