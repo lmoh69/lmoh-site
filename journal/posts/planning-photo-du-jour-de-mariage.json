@@ -90,7 +90,8 @@
     "a": "Placez les discours entre l'entrée et le plat, quand tout le monde est assis et attentif, et la première danse juste avant ou après le dessert. Donnez cet ordre au DJ, au traiteur et à moi au moins une semaine avant pour que chacun soit prêt au bon moment."
    }
   ],
-  "cta": "Envoyez-moi le déroulé prévu de votre journée et je vous aide à caler le planning photo et vidéo créneau par créneau."
+  "cta": "Envoyez-moi le déroulé prévu de votre journée et je vous aide à caler le planning photo et vidéo créneau par créneau.",
+  "related": "video-seminaire-aftermovie-evenement-entreprise-lyon"
  },
  "en": {
   "slug": "wedding-photography-timeline",
@@ -174,7 +175,10 @@
     "a": "Place speeches between the starter and the main course, while everyone is seated and listening, and the first dance just before or after dessert. Share this order with your DJ, caterer and me at least a week ahead so everyone is ready at the right moment."
    }
   ],
-  "cta": "Send me the planned running order of your day and I will help you set the photo and video timeline slot by slot."
+  "cta": "Send me the planned running order of your day and I will help you set the photo and video timeline slot by slot.",
+  "related": "corporate-event-videographer-lyon-aftermovie"
  },
- "reviewed": "2026-12-15"
+ "reviewed": "2026-12-15",
+ "publish": "2026-12-15",
+ "topic": "Le planning photo idéal d'un jour de mariage"
 }

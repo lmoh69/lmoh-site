@@ -34,3 +34,5 @@ publie : photographe-inauguration-lyon-lancement-produit
 publie : photographe-evenement-prive-lyon
 2026-12-11
 publie : portrait-corporate-lyon-reussir-photos-linkedin-equipe
+2026-12-15
+publie : planning-photo-du-jour-de-mariage
