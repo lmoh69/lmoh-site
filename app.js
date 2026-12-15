@@ -137,7 +137,8 @@ function refreshGrid(grid,items,salt){
  var figs=[].slice.call(grid.children);shuffle(figs,salt).forEach(function(f){grid.appendChild(f)});
 }
 function applyMedia(m){
- var P=m.photos||{};
+ var P=m.photos||{},HID=CFG.photoHide||[];
+ if(HID.length)Object.keys(P).forEach(function(c){P[c]=P[c].filter(function(it){return HID.indexOf(it[0].replace(/^photos\//,'').replace(/\.jpg$/,''))<0})});
  Object.keys(CFG.pages).forEach(function(cat,k){
   var page=document.querySelector('[data-page="'+CFG.pages[cat]+'"]');if(!page)return;
   var grid=page.querySelector('.grid');if(grid)refreshGrid(grid,P[cat],11+k);
