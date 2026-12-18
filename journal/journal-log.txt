@@ -36,3 +36,5 @@ publie : photographe-evenement-prive-lyon
 publie : portrait-corporate-lyon-reussir-photos-linkedin-equipe
 2026-12-15
 publie : planning-photo-du-jour-de-mariage
+2026-12-18
+publie : video-temoignage-client-lyon
