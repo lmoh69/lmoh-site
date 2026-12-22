@@ -38,3 +38,5 @@ publie : portrait-corporate-lyon-reussir-photos-linkedin-equipe
 publie : planning-photo-du-jour-de-mariage
 2026-12-18
 publie : video-temoignage-client-lyon
+2026-12-22
+publie : film-de-marque-videaste-entreprise-lyon
