@@ -40,3 +40,5 @@ publie : planning-photo-du-jour-de-mariage
 publie : video-temoignage-client-lyon
 2026-12-22
 publie : film-de-marque-videaste-entreprise-lyon
+2026-12-25
+publie : prix-photographe-mariage-lyon
