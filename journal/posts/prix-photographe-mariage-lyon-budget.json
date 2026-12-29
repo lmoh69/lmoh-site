@@ -72,7 +72,8 @@
     "a": "Cinq éléments suffisent : la date, le lieu de la cérémonie et de la réception, les horaires de début et de fin, le nombre d'invités et le choix entre photo, vidéo ou les deux. Ajoutez les moments particuliers prévus, comme une cérémonie laïque ou un henné."
    }
   ],
-  "cta": "Envoyez-moi la date, le lieu et les horaires de votre mariage pour recevoir un devis photo et vidéo adapté à votre journée."
+  "cta": "Envoyez-moi la date, le lieu et les horaires de votre mariage pour recevoir un devis photo et vidéo adapté à votre journée.",
+  "related": "video-temoignage-client-lyon"
  },
  "en": {
   "slug": "wedding-photographer-prices-lyon-budget",
@@ -138,7 +139,10 @@
     "a": "It avoids two contracts, two vendor meals and two contacts on the day, and keeps one style across photos and film. Just leave a few minutes of buffer at key moments, for example right after the ceremony exit."
    }
   ],
-  "cta": "Send me your wedding date, venues and schedule to receive a photo and film quote tailored to your day."
+  "cta": "Send me your wedding date, venues and schedule to receive a photo and film quote tailored to your day.",
+  "related": "customer-testimonial-video-lyon"
  },
- "reviewed": "2026-12-29"
+ "reviewed": "2026-12-29",
+ "publish": "2026-12-29",
+ "topic": "Combien coûte un photographe de mariage à Lyon ? Ce qui fait varier le prix"
 }
