@@ -1,0 +1,26 @@
+name: Page test
+on:
+  push:
+    paths: ['tools/page_test.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq -o Acquire::Retries=3 && sudo apt-get install -y -qq -o Acquire::Retries=3 ffmpeg
+      - run: pip install -q pillow==11.0.0
+      - run: python tools/page_test.py
+      - run: |
+          git config user.name "lmoh-robot"
+          git config user.email "lmoh-robot@users.noreply.github.com"
+          git add test.html test-app.js test-selection.js leger
+          git commit -m "Page test" || echo "Rien a publier"
+          git pull --rebase -q || true
+          git push
