@@ -20,10 +20,10 @@ sec.innerHTML=h;intro.parentNode.insertBefore(sec,intro.nextSibling);
 sec.style.setProperty('--dur',DUR/1000+'s');
 var tabs=[].slice.call(sec.querySelectorAll('.sel-tabs button')),sets=[].slice.call(sec.querySelectorAll('.sel-set'));
 var cap=sec.querySelector('.sel-cap p'),capA=sec.querySelector('.sel-cap a');
-var now=new Date(),cur=(now.getFullYear()*12+now.getMonth())%THEMES.length,timer=null,visible=false;
-function load(i){sets[i].querySelectorAll('img').forEach(function(im){if(!im.getAttribute('src'))im.src=im.dataset.src})}
+var now=new Date(),cur=(now.getFullYear()*12+now.getMonth())%THEMES.length,timer=null,visible=false,near=false;
+function load(i){sets[i].querySelectorAll('img').forEach(function(im){if(!im.getAttribute('src'))im.src=(window.LMOH_LG||String)(im.dataset.src)})}
 function go(i){
- cur=(i+THEMES.length)%THEMES.length;load(cur);load((cur+1)%THEMES.length);
+ cur=(i+THEMES.length)%THEMES.length;if(near){load(cur);load((cur+1)%THEMES.length)}
  sets.forEach(function(s,k){s.classList.toggle('on',k===cur)});
  tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===cur?'true':'false');var bar=b.querySelector('b');bar.style.animation='none';bar.offsetWidth;bar.style.animation=''});
  cap.textContent=THEMES[cur].text;capA.href=THEMES[cur].href;
@@ -34,5 +34,6 @@ tabs.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.i)}
 sec.querySelector('.sel-stage').addEventListener('mouseenter',function(){sec.classList.add('paused');clearTimeout(timer)});
 sec.querySelector('.sel-stage').addEventListener('mouseleave',function(){sec.classList.remove('paused');go(cur)});
 new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible){load(cur);schedule()}else clearTimeout(timer)},{threshold:.25}).observe(sec);
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){near=true;load(cur);o.disconnect()}},{rootMargin:'500px'}).observe(sec);
 go(cur);
 })();
