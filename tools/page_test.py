@@ -1,6 +1,6 @@
-"""Page test (test.html) : avis Google, photos et teaser alleges, un seul titre principal, descriptions des photos.
-Ne modifie aucun fichier du site : cree test.html, test-app.js, test-selection.js et leger/."""
-import html, json, os, re, subprocess
+"""Passage en ligne (30/12/2026) : avis Google, photos et teasers alleges, un seul titre principal, descriptions des photos.
+Modifie index.html, app.js, selection.js, cree leger/, retire la page test. Ne s'applique qu'une fois."""
+import glob, html, json, os, re, shutil, subprocess, sys
 from PIL import Image, ImageOps
 
 NOTE, NB = '4,9', '39'  # fiche Google, releve le 30/12/2026
@@ -10,11 +10,17 @@ AVIS = [
  ('C’est un photographe unique. Il vous fait vivre votre journée de mariage sans stress.', 'T. M.', 'Mariage'),
  ('Tu as su capter les beaux moments, les émotions et tous ces petits instants spontanés qu’on est tellement heureux de retrouver aujourd’hui.', 'J.', 'Baptême'),
 ]
-PHOTOS = ['mariage2/n%02d' % i for i in (1, 2, 3, 4, 11, 14, 22, 24, 25, 26, 27)] \
- + ['chateau/h%02d' % i for i in (3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 15)] \
- + ['couple/p1020416', 'couple/p1077148', 'couple/p1350698', 'mariage/m15', 'mariage/m24',
-    'soiree/p1352177', 'details/p1091438', 'portrait/p1077179']
-CLIPS = ['teaser-anissa-thibaut', 'teaser-camille']
+M = json.load(open('media.json', encoding='utf-8')); F = json.load(open('films.json', encoding='utf-8'))
+if 'var LEGER=' in open('app.js', encoding='utf-8').read(): sys.exit('Deja applique')
+CATS = ['nb', 'details', 'couple', 'mariage2', 'chateau', 'soiree', 'cannes', 'mariage']
+PHOTOS = []
+for c in CATS:
+    ids = [i[0][7:-4] for i in M['photos'].get(c, [])]
+    best = F.get('heroPhotos', {}).get(c)
+    PHOTOS += [i for i in ids if i not in F.get('photoHide', []) and (not best or i.split('/')[1] in best)]
+PHOTOS = list(dict.fromkeys(PHOTOS + ['couple/p1020416', 'couple/p1077148', 'couple/p1350698', 'mariage/m15', 'mariage/m24',
+    'soiree/p1352177', 'details/p1091438', 'portrait/p1077179']))
+CLIPS = [c for c in F['heroOnly'] if c not in F.get('heroExclude', []) + F.get('hide', [])]
 
 def rd(p): return open(p, encoding='utf-8').read()
 def wr(p, s): open(p, 'w', encoding='utf-8').write(s)
@@ -34,14 +40,16 @@ for p in PHOTOS:
         t = min(w, 1800 if w > h else 1280)
         im.resize((t, round(h * t / w)), Image.LANCZOS).save(out, quality=80, method=6, icc_profile=icc)
     if os.path.getsize(out) < os.path.getsize(src): ok.append(src)
-clips = []
+# Teasers d'ouverture : remplaces sur place (originaux dans l'historique du depot), pour ne pas alourdir le site
+gain = 0
 for c in CLIPS:
-    src, out = 'video/clip/%s.mp4' % c, 'leger/%s.mp4' % c
+    src, out = 'video/clip/%s.mp4' % c, '/tmp/%s.mp4' % c
     if not os.path.exists(src): continue
-    if not os.path.exists(out):
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-preset', 'slow',
-                        '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
-    if os.path.getsize(out) < os.path.getsize(src): clips.append(src)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-preset', 'slow',
+                    '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', out], check=True)
+    if os.path.getsize(out) < os.path.getsize(src) * .9:
+        gain += os.path.getsize(src) - os.path.getsize(out); shutil.copyfile(out, src)
+for f in glob.glob('leger/*.mp4'): os.remove(f)
 
 # 2. Descriptions
 desc = {'photos/%s.jpg' % x['id']: x['desc'] for x in json.load(open('tools/catalog.json', encoding='utf-8'))['photos'] if x.get('desc')}
@@ -50,7 +58,7 @@ for t in re.findall(r'<img[^>]+>', H):
     s, a = re.search(r'src="(photos/[^"]+)"', t), re.search(r'alt="([^"]+)"', t)
     if s and a: desc[s.group(1)] = html.unescape(a.group(1))
 
-# 3. test.html
+# 3. index.html
 etoiles = '<span class="av-st" aria-hidden="true">★★★★★</span>'
 bloc = ('<section class="wrap avis rv" id="avis" aria-label="Avis Google"><div class="title"><span class="kicker">Avis Google</span>'
  '<h2>Ils m’ont confié leur histoire</h2><p class="av-note">' + etoiles + ' <strong>%s/5</strong> sur %s avis Google</p></div><div class="av-grid">' % (NOTE, NB)
@@ -71,22 +79,20 @@ css = '''<style>
 .av-grid figcaption{font-size:.95rem}.av-grid figcaption span{display:block;color:#6f6962;font-size:.82rem}
 .avis .cta-band{margin-top:2.2rem;text-align:center}
 @media(max-width:820px){.av-grid{grid-template-columns:1fr}.av-grid figure{padding:1.7rem 1.3rem}}
-.test-lbl{position:fixed;z-index:60;left:0;bottom:0;background:#1a1918;color:#fff;font-size:.7rem;letter-spacing:.12em;padding:.35rem .8rem}
 </style>
 '''
-T = rep(H, '</head>', '<meta name="robots" content="noindex,nofollow">\n<link rel="canonical" href="https://lmohphotography.com/">\n' + css + '</head>')
+T = rep(H, '</head>', '' + css + '</head>')
 T = re.sub(r'<h1>(.*?)</h1>', r'<h2 data-h1>\1</h2>', T, flags=re.S)
 T = rep(T, '<span class="tag">Photographe de mariage à Lyon</span>', '<h1 class="tag">Photographe &amp; vidéaste professionnel</h1>')
 T = rep(T, '<img src="photos/couple/p1020416.jpg" alt="" fetchpriority="high">', '<img src="leger/couple-p1020416.webp" alt="" fetchpriority="high">')
 T = rep(T, 'Vérifier la disponibilité de ma date</a>', 'Vérifier la disponibilité de ma date</a>\n<a class="av-mini" href="%s" target="_blank" rel="noopener">%s %s/5 · %s avis Google</a>' % (html.escape(AVIS_URL), etoiles, NOTE, NB))
 T = rep(T, '<div class="strip rv" aria-hidden="true">', bloc + '<div class="strip rv" aria-hidden="true">')
-T = rep(T, '<script src="app.js"></script>', '<div class="test-lbl">PAGE TEST</div>\n<script src="test-app.js"></script>')
-wr('test.html', T)
 
-# 4. test-app.js
+
+# 4. app.js
 A = rd('app.js')
-pre = ('var LEGER=%s,CLIPS=%s,DESC=%s;\nfunction LG(s){return LEGER.indexOf(s)>-1?"leger/"+s.slice(7).replace("/","-").replace(".jpg",".webp"):s}\nwindow.LMOH_LG=LG;\n'
-       % (json.dumps(ok), json.dumps(clips), json.dumps(desc, ensure_ascii=False)))
+pre = ('var LEGER=%s,DESC=%s;\nfunction LG(s){return LEGER.indexOf(s)>-1?"leger/"+s.slice(7).replace("/","-").replace(".jpg",".webp"):s}\nwindow.LMOH_LG=LG;\n'
+       % (json.dumps(ok), json.dumps(desc, ensure_ascii=False)))
 pre += '''/* Descriptions : chaque photo recoit la sienne, sinon celle de sa categorie */
 var CATD={mariage:'Mariage',mariage2:'Mariage au bord du lac',couple:'Séance couple',nb:'Mariage en noir et blanc',details:'Détail de mariage',soiree:'Soirée de mariage',portrait:'Portrait',culinaire:'Photographie culinaire',grossesse:'Séance naissance',pro:'Photo professionnelle',chateau:'Mariage au château',cannes:'Mariage à Cannes',orthodoxe:'Mariage orthodoxe',famille:'Séance famille',monde:'Demande en mariage à Dubaï',seminaire:'Soirée d’entreprise'};
 function alts(){document.querySelectorAll('main img').forEach(function(i){
@@ -102,7 +108,6 @@ function oneH1(hit){hit.querySelectorAll('h2[data-h1]').forEach(function(e){swap
  if(READY)document.querySelectorAll('.page').forEach(function(p){if(p!==hit)p.querySelectorAll('h1:not(.tag)').forEach(function(e){swap(e,'h2')})});}
 '''
 A = rep(A, "var CFG={", pre + "var CFG={")
-A = rep(A, "sj.src='selection.js'", "sj.src='test-selection.js'")
 A = rep(A, "if(n>5)i.loading='lazy';", "")
 A = rep(A, "i.src=T(it.src);a.appendChild(i)", "i.dataset.src=T(it.src);a.appendChild(i)")
 A = rep(A, "\nbuildStrip();\n", "\nbuildStrip();\n/* Le bandeau ne charge ses photos qu'a l'approche */\nnew IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();track.querySelectorAll('img').forEach(function(i){i.src=i.dataset.src})}},{rootMargin:'700px'}).observe(track.parentNode);\n")
@@ -111,17 +116,20 @@ A = rep(A, "im.src=im.dataset.src}\nslides", "im.src=LG(im.dataset.src)}\nslides
 A = rep(A, "if(i===0)im.src=it[0];else", "if(i===0)im.src=LG(it[0]);else")
 A = rep(A, "first.src=pick[0][0];", "first.src=LG(pick[0][0]);")
 A = rep(A, "slides[0].classList.add('on');prep(1);\n  setTimeout", "slides[0].classList.add('on');setTimeout(function(){prep(1)},1500);\n  setTimeout")
-A = rep(A, "v.preload='auto';v.poster=poster;v.src=src;", "v.preload='auto';v.src=CLIPS.indexOf(src)>-1?src.replace('video/clip/','leger/'):src;")
+A = rep(A, "v.preload='auto';v.poster=poster;v.src=src;", "v.preload='auto';v.src=src;")
 A = rep(A, "heroTheme(P);heroVideo(h[0],h[1])", "heroTheme(P);var hv=function(){setTimeout(function(){if(current==='/')heroVideo(h[0],h[1])},2500)};if(document.readyState==='complete')hv();else window.addEventListener('load',hv,{once:true})")
 A = rep(A, " watch(hit);\n", " oneH1(hit);watch(hit);\n")
 A = rep(A, "/* --- Visionneuse photo --- */", "[900,2500,5000].forEach(function(t){setTimeout(alts,t)});\nsetTimeout(function(){READY=true;var p=document.querySelector('.page.show');if(p)oneH1(p)},3500);\nwindow.addEventListener('hashchange',function(){setTimeout(alts,300)});\n\n/* --- Visionneuse photo --- */")
-wr('test-app.js', A)
 
-# 5. test-selection.js : les photos ne se chargent qu'a l'approche
+
+# 5. selection.js : les photos ne se chargent qu'a l'approche
 S = rd('selection.js')
 S = rep(S, "timer=null,visible=false;", "timer=null,visible=false,near=false;")
 S = rep(S, "im.src=im.dataset.src})}", "im.src=(window.LMOH_LG||String)(im.dataset.src)})}")
 S = rep(S, "load(cur);load((cur+1)%THEMES.length);\n", "if(near){load(cur);load((cur+1)%THEMES.length)}\n")
 S = rep(S, "go(cur);\n})();", "new IntersectionObserver(function(es,o){if(es[0].isIntersecting){near=true;load(cur);o.disconnect()}},{rootMargin:'500px'}).observe(sec);\ngo(cur);\n})();")
-wr('test-selection.js', S)
-print(len(ok), 'photos,', len(clips), 'teasers')
+# Ecriture en une fois : si un remplacement echoue, rien n'est modifie
+wr('index.html', T); wr('app.js', A); wr('selection.js', S)
+for f in ('test.html', 'test-app.js', 'test-selection.js'):
+    if os.path.exists(f): os.remove(f)
+print(len(ok), 'photos allegees,', gain // 1024, 'Ko gagnes sur les teasers')
