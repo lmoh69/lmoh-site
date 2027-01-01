@@ -1,18 +1,22 @@
-Extrait haute qualite : video/clip/teaser-anissa-thibaut.mp4
-Extrait haute qualite : video/clip/teaser-1mn.mp4
-Extrait haute qualite : video/clip/teaser-reseau.mp4
-Extrait haute qualite : video/clip/film-cs.mp4
-Extrait haute qualite : video/clip/film-ja.mp4
-Extrait haute qualite : video/clip/nadege-jordy-26-aout-2023-highlights.mp4
-Extrait haute qualite : video/clip/film-noir-blanc.mp4
-Extrait haute qualite : video/clip/teaser-4.mp4
-Extrait haute qualite : video/clip/film-antibes.mp4
-Extrait haute qualite : video/clip/film-web.mp4
-Extrait haute qualite : video/clip/film-court.mp4
+ok video/copy-9df23434-1fdd-4c05-88b2-2afa84e24794.mp4
+ok video/ld-export-4978a10b-03012025.mp4
+ok video/copy-f9f2e5fb-5d1e-4ea0-ae6a-02e19aaf862a.mp4
+ok video/finalvideo-1649866365-757490.mp4
+ok video/amelie-thomas-teaser-1.mp4
+ok video/finalvideo-1661449026-767778.mp4
+ok video/teaser-paris-2.mp4
+ok video/joined-video-235ff060eb6547d29e1037b338ed2fff.mp4
+ok video/joined-video-75c7a81b0f5c4049a96c33a7030edbfc.mp4
+ok video/teaser-tenu-eau.mp4
+ok video/teaser-lmoh-cnk-2.mp4
+ok video/teaser-reseau-b-w.mp4
+ok video/terre.mp4
+ok video/importvideo-487-959649.mp4
+ok video/projet-sans-titre-1.mp4
+ok video/teaser-1.mp4
+ok video/teaser-wedding-khmer.mp4
+ok video/teaser-yasmine-dubai.mp4
+ok video/vue-saved-2.mp4
+ok video/vue-saved-3.mp4
+ok video/vue-saved-1.mp4
 Extrait ignore (video verticale) : video/b5f79e3892c841a4979ed98873c9a170.mp4
-Extrait haute qualite : video/clip/teaser.mp4
-Extrait haute qualite : video/clip/film-y.mp4
-Extrait haute qualite : video/clip/kindra-teaser-1.mp4
-Extrait haute qualite : video/clip/teaser-camille.mp4
-Extrait haute qualite : video/clip/natacha-reel.mp4
-Extrait haute qualite : video/clip/film-lac.mp4
